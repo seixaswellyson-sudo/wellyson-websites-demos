@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Sheffield skyline at dusk">
+  <defs>
+    <linearGradient id="s-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1f25"/>
+      <stop offset=".38" stop-color="#3a3a3b"/>
+      <stop offset=".62" stop-color="#8f5e38"/>
+      <stop offset=".78" stop-color="#d18a4e"/>
+      <stop offset="1" stop-color="#f2c18c"/>
+    </linearGradient>
+    <radialGradient id="s-sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe3b8"/>
+      <stop offset=".45" stop-color="#e8a05c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#c8742b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s-hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c3a38"/>
+      <stop offset="1" stop-color="#25262a"/>
+    </linearGradient>
+    <linearGradient id="s-hill-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2c2d"/>
+      <stop offset="1" stop-color="#171a1e"/>
+    </linearGradient>
+    <linearGradient id="s-building" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23262a"/>
+      <stop offset="1" stop-color="#111418"/>
+    </linearGradient>
+    <filter id="s-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="s-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer>
+    </filter>
+    <clipPath id="s-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#s-frame)">
+    <rect width="1600" height="1000" fill="url(#s-sky)"/>
+    <circle cx="1080" cy="680" r="210" fill="url(#s-sun)" opacity=".7" filter="url(#s-blur)"/>
+    <circle cx="1080" cy="668" r="72" fill="#ffe0b4" opacity=".85"/>
+    <path d="M0 690c170-54 330-74 470-60 150 16 250 48 390 38 170-12 310-58 470-30 90 16 180 40 270 58v304H0Z" fill="url(#s-hill)"/>
+    <path d="M0 780c200-66 360-74 540-46 180 28 330 66 520 44 190-22 360-52 540-22v244H0Z" fill="url(#s-hill-2)"/>
+    <g fill="url(#s-building)">
+      <path d="M80 760h110v190H80Z"/>
+      <path d="M120 720h28v40h-28Z"/>
+      <path d="M250 730h84v220h-84Z"/>
+      <path d="M282 688h18v42h-18Z"/>
+      <path d="M390 750h120v200H390Z"/>
+      <path d="M442 700h22v50h-22Z"/>
+      <path d="M570 720h160v230H570Z"/>
+      <path d="M606 662h24v58h-24Z"/>
+      <path d="M664 690h20v30h-20Z"/>
+      <path d="M790 760h120v190H790Z"/>
+      <path d="M830 718h18v42h-18Z"/>
+      <path d="M948 690h90v260h-90Z"/>
+      <path d="M990 632h18v58h-18Z"/>
+      <path d="M1310 740h110v210h-110Z"/>
+      <path d="M1348 704h20v36h-20Z"/>
+      <path d="M1480 760h80v190h-80Z"/>
+    </g>
+    <g fill="#e7a866" opacity=".8">
+      <rect x="104" y="790" width="8" height="12"/>
+      <rect x="126" y="790" width="8" height="12"/>
+      <rect x="104" y="824" width="8" height="12"/>
+      <rect x="150" y="824" width="8" height="12"/>
+      <rect x="270" y="766" width="8" height="12"/>
+      <rect x="294" y="800" width="8" height="12"/>
+      <rect x="270" y="834" width="8" height="12"/>
+      <rect x="420" y="786" width="8" height="12"/>
+      <rect x="446" y="820" width="8" height="12"/>
+      <rect x="472" y="786" width="8" height="12"/>
+      <rect x="600" y="760" width="8" height="12"/>
+      <rect x="630" y="794" width="8" height="12"/>
+      <rect x="660" y="760" width="8" height="12"/>
+      <rect x="690" y="828" width="8" height="12"/>
+      <rect x="814" y="790" width="8" height="12"/>
+      <rect x="846" y="824" width="8" height="12"/>
+      <rect x="878" y="790" width="8" height="12"/>
+      <rect x="968" y="724" width="8" height="12"/>
+      <rect x="996" y="760" width="8" height="12"/>
+      <rect x="968" y="796" width="8" height="12"/>
+      <rect x="1332" y="772" width="8" height="12"/>
+      <rect x="1358" y="806" width="8" height="12"/>
+      <rect x="1332" y="840" width="8" height="12"/>
+    </g>
+    <g fill="#1a1c1f">
+      <path d="M180 760c20-40 30-56 34-96 4 40 14 56 34 96Z"/>
+      <path d="M520 760c18-36 26-52 30-86 4 34 12 50 30 86Z"/>
+      <path d="M860 760c18-36 26-52 30-86 4 34 12 50 30 86Z"/>
+      <path d="M1160 760c20-40 30-56 34-96 4 40 14 56 34 96Z"/>
+    </g>
+    <g fill="#f2c18c" opacity=".5">
+      <circle cx="194" cy="684" r="4"/>
+      <circle cx="550" cy="694" r="4"/>
+      <circle cx="890" cy="694" r="4"/>
+      <circle cx="1196" cy="684" r="4"/>
+    </g>
+    <path d="M0 890c220-40 410-30 590 6 190 38 390 42 580 8 150-26 290-30 430 0v96H0Z" fill="#101215"/>
+    <g stroke="#c8742b" stroke-opacity=".35" stroke-width="2">
+      <path d="M0 932c200-22 380-18 560 10 190 30 390 26 570-4 170-28 330-28 470-2"/>
+      <path d="M0 956c220-18 400-12 580 14 190 28 380 22 560-6 170-26 330-26 460-4"/>
+    </g>
+    <rect width="1600" height="1000" filter="url(#s-noise)" opacity=".17" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".12"/>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Boiler and copper pipework in a utility room">
+  <defs>
+    <linearGradient id="bo-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f1e7"/>
+      <stop offset=".6" stop-color="#e8dccb"/>
+      <stop offset="1" stop-color="#c8b59f"/>
+    </linearGradient>
+    <linearGradient id="bo-unit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a424b"/>
+      <stop offset=".45" stop-color="#252b31"/>
+      <stop offset="1" stop-color="#14181c"/>
+    </linearGradient>
+    <linearGradient id="bo-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9ae"/>
+      <stop offset=".2" stop-color="#e19a52"/>
+      <stop offset=".52" stop-color="#ad571b"/>
+      <stop offset=".78" stop-color="#e7a866"/>
+      <stop offset="1" stop-color="#7b3609"/>
+    </linearGradient>
+    <linearGradient id="bo-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d5a48"/>
+      <stop offset="1" stop-color="#332a23"/>
+    </linearGradient>
+    <radialGradient id="bo-light" cx=".12" cy=".1" r=".8">
+      <stop offset="0" stop-color="#fff8e8" stop-opacity=".9"/>
+      <stop offset=".6" stop-color="#ffe2b8" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bo-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="bo-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <clipPath id="bo-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#bo-frame)">
+    <rect width="1600" height="1000" fill="url(#bo-wall)"/>
+    <rect width="1600" height="1000" fill="url(#bo-light)"/>
+    <path d="M0 790h1600v210H0Z" fill="url(#bo-floor)"/>
+    <path d="M0 790h1600v18H0Z" fill="#f8f4ee" opacity=".3"/>
+    <g opacity=".16" stroke="#8c7258" stroke-width="2">
+      <path d="M0 150h1600M0 320h1600M0 490h1600M0 660h1600"/>
+      <path d="M220 0v790M520 0v790M820 0v790M1120 0v790M1420 0v790"/>
+    </g>
+    <ellipse cx="830" cy="800" rx="430" ry="70" fill="#2b211a" opacity=".38" filter="url(#bo-blur)"/>
+    <rect x="500" y="150" width="560" height="450" rx="18" fill="#14181c" opacity=".25" filter="url(#bo-blur)"/>
+    <rect x="500" y="140" width="560" height="450" rx="16" fill="url(#bo-unit)"/>
+    <rect x="516" y="156" width="528" height="418" rx="8" fill="none" stroke="#f8f4ee" stroke-opacity=".15" stroke-width="2"/>
+    <rect x="548" y="200" width="464" height="300" rx="6" fill="#1a1f24"/>
+    <rect x="572" y="224" width="416" height="152" rx="4" fill="#0f1316"/>
+    <circle cx="640" cy="290" r="38" fill="none" stroke="url(#bo-copper)" stroke-width="4"/>
+    <path d="M640 262v28l20 12" stroke="#e7a866" stroke-width="4" stroke-linecap="round"/>
+    <rect x="720" y="256" width="220" height="10" rx="5" fill="#39424a"/>
+    <rect x="720" y="280" width="160" height="8" rx="4" fill="#c8742b" opacity=".85"/>
+    <rect x="720" y="304" width="196" height="8" rx="4" fill="#39424a"/>
+    <circle cx="900" cy="384" r="12" fill="#c8742b"/>
+    <path d="M760 412h180" stroke="#39424a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M620 590v96" stroke="url(#bo-copper)" stroke-width="24"/>
+    <path d="M700 590v180" stroke="url(#bo-copper)" stroke-width="18"/>
+    <path d="M780 590v134c0 24 18 42 42 42h120" fill="none" stroke="url(#bo-copper)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M960 590v288" stroke="url(#bo-copper)" stroke-width="22"/>
+    <path d="M620 662h-90" stroke="url(#bo-copper)" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="620" cy="650" r="24" fill="url(#bo-copper)"/>
+    <circle cx="700" cy="736" r="16" fill="url(#bo-copper)"/>
+    <circle cx="960" cy="700" r="22" fill="url(#bo-copper)"/>
+    <path d="M530 720h60v-36h-60Z" fill="#c8742b" opacity=".9"/>
+    <path d="M1120 790V640c0-20 16-36 36-36h42v32h-30c-10 0-16 8-16 18v136Z" fill="url(#bo-copper)"/>
+    <path d="M1180 604v-52h32v52" fill="none" stroke="url(#bo-copper)" stroke-width="18"/>
+    <g>
+      <path d="M1290 790c0-120 10-196 34-258" fill="none" stroke="#544332" stroke-width="6"/>
+      <path d="M1326 560c-30-32-70-28-88 0 24 24 60 26 88 0Z" fill="#5e6547"/>
+      <path d="M1314 630c28-34 68-30 84 0-26 24-58 26-84 0Z" fill="#767b52"/>
+      <path d="M1300 700c-30-22-64-12-74 14 26 16 54 10 74-14Z" fill="#5a5f40"/>
+      <path d="M1320 750c26-24 58-18 70 6-22 18-50 16-70-6Z" fill="#858a5b"/>
+    </g>
+    <path d="M0 0h480L240 1000H0Z" fill="#fffdf9" opacity=".06"/>
+    <rect width="1600" height="1000" filter="url(#bo-noise)" opacity=".17" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".18"/>
+  </g>
+</svg>

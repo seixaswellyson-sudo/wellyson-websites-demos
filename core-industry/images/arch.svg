@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Arched plaster hallway with copper pendant light">
+  <defs>
+    <linearGradient id="a-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf6ee"/>
+      <stop offset=".55" stop-color="#e9dccb"/>
+      <stop offset="1" stop-color="#bfa88f"/>
+    </linearGradient>
+    <linearGradient id="a-inner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f353a"/>
+      <stop offset=".6" stop-color="#1b2025"/>
+      <stop offset="1" stop-color="#0e1114"/>
+    </linearGradient>
+    <linearGradient id="a-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9ae"/>
+      <stop offset=".25" stop-color="#e19a52"/>
+      <stop offset=".55" stop-color="#ad571b"/>
+      <stop offset=".8" stop-color="#e7a866"/>
+      <stop offset="1" stop-color="#7b3609"/>
+    </linearGradient>
+    <radialGradient id="a-glow" cx=".5" cy=".42" r=".5">
+      <stop offset="0" stop-color="#f6b976" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#c8742b" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#c8742b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="a-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="a-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".17"/></feComponentTransfer>
+    </filter>
+    <clipPath id="a-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#a-frame)">
+    <rect width="1600" height="1000" fill="url(#a-wall)"/>
+    <path d="M0 820h1600v180H0Z" fill="#b59b80"/>
+    <path d="M0 820h1600v16H0Z" fill="#f8f4ee" opacity=".45"/>
+    <path d="M420 1000V480c0-160 130-290 290-290h180c160 0 290 130 290 290v520Z" fill="url(#a-inner)"/>
+    <path d="M420 1000V480c0-160 130-290 290-290h180c160 0 290 130 290 290v520Z" fill="none" stroke="#c8742b" stroke-opacity=".45" stroke-width="4"/>
+    <path d="M450 1000V486c0-148 120-268 268-268h164c148 0 268 120 268 268v514Z" fill="none" stroke="#f8f4ee" stroke-opacity=".12" stroke-width="2"/>
+    <rect x="420" y="190" width="760" height="810" fill="url(#a-glow)" opacity=".6"/>
+    <path d="M800 0v300" stroke="#20252b" stroke-width="6"/>
+    <path d="M740 300h120l-24 90h-72Z" fill="url(#a-copper)"/>
+    <ellipse cx="800" cy="392" rx="82" ry="24" fill="#ffe0b4" opacity=".65" filter="url(#a-blur)"/>
+    <circle cx="800" cy="392" r="18" fill="#ffe6c4"/>
+    <ellipse cx="800" cy="850" rx="240" ry="40" fill="#f6b976" opacity=".12" filter="url(#a-blur)"/>
+    <path d="M620 1000V840h360v160Z" fill="#6f5945"/>
+    <path d="M640 840h320v16H640Z" fill="#f8f4ee" opacity=".28"/>
+    <path d="M1080 1000V830c0-16 12-28 28-28h180v198Z" fill="#d8c6b2"/>
+    <path d="M1110 802h160v-14c0-8-6-14-14-14h-132c-8 0-14 6-14 14Z" fill="#c8742b"/>
+    <path d="M1160 774c-6-42 10-72 34-80 6 36-8 66-34 80Z" fill="#6d7149"/>
+    <path d="M1204 772c28-30 62-26 76 0-24 24-52 26-76 0Z" fill="#7f8355"/>
+    <path d="M300 1000V690c0-20 16-36 36-36h54v32h-40c-8 0-14 6-14 14v300Z" fill="#d8c6b2"/>
+    <path d="M318 654h80v-12c0-8-6-14-14-14h-52c-8 0-14 6-14 14Z" fill="#c8742b"/>
+    <path d="M340 628c-8-40 6-68 30-76 6 32-6 60-30 76Z" fill="#5f6542"/>
+    <path d="M0 0h300L120 1000H0Z" fill="#fffdf9" opacity=".12"/>
+    <path d="M1300 0h300L1500 1000h-120Z" fill="#20252b" opacity=".06"/>
+    <rect width="1600" height="1000" filter="url(#a-noise)" opacity=".17" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".2"/>
+  </g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Column radiator in a warm graphite room">
+  <defs>
+    <linearGradient id="r-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3239"/>
+      <stop offset=".55" stop-color="#20252b"/>
+      <stop offset="1" stop-color="#14181c"/>
+    </linearGradient>
+    <linearGradient id="r-cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/>
+      <stop offset=".45" stop-color="#f3eadf"/>
+      <stop offset="1" stop-color="#cbb9a4"/>
+    </linearGradient>
+    <linearGradient id="r-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f5a45"/>
+      <stop offset=".5" stop-color="#594735"/>
+      <stop offset="1" stop-color="#2c231b"/>
+    </linearGradient>
+    <linearGradient id="r-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9ae"/>
+      <stop offset=".22" stop-color="#e19a52"/>
+      <stop offset=".55" stop-color="#ad571b"/>
+      <stop offset=".8" stop-color="#e7a866"/>
+      <stop offset="1" stop-color="#7b3609"/>
+    </linearGradient>
+    <radialGradient id="r-light" cx=".85" cy=".08" r=".75">
+      <stop offset="0" stop-color="#ffe3b8" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#c8742b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#c8742b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="r-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="r-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <clipPath id="r-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#r-frame)">
+    <rect width="1600" height="1000" fill="url(#r-wall)"/>
+    <rect width="1600" height="1000" fill="url(#r-light)"/>
+    <path d="M0 760h1600v240H0Z" fill="url(#r-floor)"/>
+    <path d="M0 760h1600v16H0Z" fill="#f8f4ee" opacity=".22"/>
+    <g opacity=".2" stroke="#0e1114" stroke-width="3">
+      <path d="M0 820h1600M0 900h1600"/>
+      <path d="M180 760v240M460 760v240M740 760v240M1020 760v240M1300 760v240"/>
+    </g>
+    <path d="M1180 0h420v760h-420Z" fill="#fff8e8" opacity=".07"/>
+    <ellipse cx="800" cy="790" rx="520" ry="62" fill="#0b0d0f" opacity=".45" filter="url(#r-blur)"/>
+    <g>
+      <rect x="350" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="424" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="498" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="572" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="646" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="720" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="794" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="868" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="942" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="1016" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="1090" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="1164" y="292" width="56" height="476" rx="28" fill="url(#r-cream)"/>
+      <rect x="350" y="292" width="870" height="66" rx="33" fill="url(#r-cream)"/>
+      <rect x="350" y="702" width="870" height="66" rx="33" fill="url(#r-cream)"/>
+      <rect x="370" y="308" width="830" height="8" rx="4" fill="#fffdf9" opacity=".7"/>
+      <rect x="370" y="718" width="830" height="8" rx="4" fill="#fffdf9" opacity=".5"/>
+      <path d="M378 330v360M452 314v392M526 314v392M600 314v392M674 314v392M748 314v392M822 314v392M896 314v392M970 314v392M1044 314v392M1118 314v392M1192 330v360" stroke="#9d8772" stroke-opacity=".22" stroke-width="4"/>
+    </g>
+    <path d="M1180 768v-54c0-30 24-54 54-54h64" fill="none" stroke="url(#r-copper)" stroke-width="20" stroke-linecap="round"/>
+    <path d="M1298 660v108" stroke="url(#r-copper)" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="1298" cy="770" r="17" fill="url(#r-copper)"/>
+    <path d="M1216 0v250" stroke="#f8f4ee" stroke-opacity=".1" stroke-width="2"/>
+    <g>
+      <path d="M178 760c0-120 8-190 28-250" fill="none" stroke="#4e3f30" stroke-width="5"/>
+      <path d="M206 570c-26-28-62-24-78 0 22 22 54 24 78 0Z" fill="#5b6245"/>
+      <path d="M198 630c24-30 60-26 74 0-22 22-52 22-74 0Z" fill="#73784f"/>
+      <path d="M186 690c-26-18-56-10-66 12 22 14 48 8 66-12Z" fill="#565b3d"/>
+      <path d="M202 730c22-20 50-16 60 4-20 16-44 14-60-4Z" fill="#7f8358"/>
+    </g>
+    <rect x="0" y="0" width="1600" height="1000" filter="url(#r-noise)" opacity=".18" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".12"/>
+  </g>
+</svg>

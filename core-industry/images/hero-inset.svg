@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Copper tap and stone basin detail">
+  <defs>
+    <linearGradient id="h-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b323a"/>
+      <stop offset=".55" stop-color="#20252b"/>
+      <stop offset="1" stop-color="#15191e"/>
+    </linearGradient>
+    <pattern id="h-flutes" width="36" height="1000" patternUnits="userSpaceOnUse">
+      <rect width="36" height="1000" fill="#242a31"/>
+      <rect x="3" width="3" height="1000" fill="#3b444d" opacity=".55"/>
+      <rect x="32" width="2" height="1000" fill="#111519" opacity=".7"/>
+    </pattern>
+    <radialGradient id="h-glow" cx=".72" cy=".18" r=".72">
+      <stop offset="0" stop-color="#e7a05c" stop-opacity=".62"/>
+      <stop offset=".45" stop-color="#c8742b" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#c8742b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h-cream" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/>
+      <stop offset=".45" stop-color="#f1e6d8"/>
+      <stop offset="1" stop-color="#cbb7a1"/>
+    </linearGradient>
+    <linearGradient id="h-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c995"/>
+      <stop offset=".18" stop-color="#d98a43"/>
+      <stop offset=".5" stop-color="#a95418"/>
+      <stop offset=".72" stop-color="#e3a05e"/>
+      <stop offset="1" stop-color="#7c380b"/>
+    </linearGradient>
+    <linearGradient id="h-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f4ee" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#f8f4ee" stop-opacity=".08"/>
+    </linearGradient>
+    <filter id="h-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="h-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+    </filter>
+    <clipPath id="h-frame"><rect width="800" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#h-frame)">
+    <rect width="800" height="1000" fill="url(#h-bg)"/>
+    <rect width="800" height="1000" fill="url(#h-flutes)"/>
+    <rect width="800" height="1000" fill="url(#h-glow)"/>
+    <path d="M78 1000V470c0-176 144-320 322-320s322 144 322 320v530Z" fill="url(#h-cream)"/>
+    <path d="M78 1000V470c0-176 144-320 322-320s322 144 322 320v530Z" fill="none" stroke="#c8742b" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M104 1000V476c0-164 132-296 296-296s296 132 296 296v524Z" fill="none" stroke="#fffdf9" stroke-opacity=".35" stroke-width="1.5"/>
+    <path d="M60 820c90-56 230-82 360-82 132 0 256 28 330 86v226H60Z" fill="#d9c7b4" opacity=".55"/>
+    <ellipse cx="412" cy="894" rx="292" ry="64" fill="#a89078" opacity=".28" filter="url(#h-soft)"/>
+    <path d="M136 892c0-34 118-62 264-62s264 28 264 62v108H136Z" fill="url(#h-cream)"/>
+    <ellipse cx="400" cy="892" rx="264" ry="60" fill="#fffdf9"/>
+    <ellipse cx="400" cy="894" rx="222" ry="42" fill="#cbb7a1" opacity=".55"/>
+    <ellipse cx="400" cy="896" rx="196" ry="31" fill="#efdfce"/>
+    <path d="M390 892V464c0-35 24-61 57-61h32v44h-26c-12 0-20 8-20 20v425Z" fill="url(#h-copper)"/>
+    <path d="M399 470v410" stroke="#ffd8ae" stroke-opacity=".7" stroke-width="4"/>
+    <path d="M473 403h70c18 0 32 14 32 32v24h-44v-18h-58Z" fill="url(#h-copper)"/>
+    <path d="M545 453c80 0 120 40 120 100v22h-46v-18c0-36-24-60-74-60Z" fill="url(#h-copper)"/>
+    <path d="M568 557h48v42h-48Z" fill="#8e4214"/>
+    <path d="M572 599c0 38 12 64 20 90v74h-12v-74c-9-29-20-51-20-90Z" fill="url(#h-water)"/>
+    <circle cx="405" cy="414" r="30" fill="#8e4214" opacity=".45"/>
+    <circle cx="405" cy="414" r="22" fill="url(#h-copper)"/>
+    <path d="M405 396v36M387 414h36" stroke="#5f2908" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <g opacity=".9">
+      <path d="M642 1000c-4-125 20-210 70-284" fill="none" stroke="#4a3a2b" stroke-width="5"/>
+      <path d="M690 748c20-40 54-48 78-28-18 30-48 40-78 28Z" fill="#6f6b45"/>
+      <path d="M672 810c-32-28-70-20-84 6 28 20 60 16 84-6Z" fill="#807b50"/>
+      <path d="M690 842c22-34 58-36 78-12-22 28-52 30-78 12Z" fill="#5e5b3a"/>
+      <path d="M656 884c-30-20-64-10-74 14 26 16 54 10 74-14Z" fill="#7e7a4e"/>
+      <path d="M700 700c4-34 24-56 48-52-2 26-20 48-48 52Z" fill="#8b8657"/>
+    </g>
+    <path d="M0 0h420L130 1000H0Z" fill="#fffdf9" opacity=".045"/>
+    <path d="M520 0h180L470 1000H290Z" fill="#fffdf9" opacity=".035"/>
+    <rect x="0" y="0" width="800" height="1000" fill="#000" opacity=".05" filter="url(#h-soft)"/>
+    <rect width="800" height="1000" filter="url(#h-noise)" opacity=".2" style="mix-blend-mode:overlay"/>
+    <rect x="20" y="20" width="760" height="960" fill="none" stroke="#f8f4ee" stroke-opacity=".12"/>
+  </g>
+</svg>

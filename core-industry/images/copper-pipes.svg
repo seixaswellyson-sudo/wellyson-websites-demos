@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Copper pipework, valves and gauge detail">
+  <defs>
+    <linearGradient id="c-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c333a"/>
+      <stop offset=".5" stop-color="#1d2227"/>
+      <stop offset="1" stop-color="#0f1215"/>
+    </linearGradient>
+    <linearGradient id="c-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0bb"/>
+      <stop offset=".16" stop-color="#e6a25c"/>
+      <stop offset=".42" stop-color="#b45d1e"/>
+      <stop offset=".58" stop-color="#f0b477"/>
+      <stop offset=".78" stop-color="#9a4712"/>
+      <stop offset="1" stop-color="#6f2f08"/>
+    </linearGradient>
+    <linearGradient id="c-copper-2" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffd9ae"/>
+      <stop offset=".3" stop-color="#c8742b"/>
+      <stop offset=".7" stop-color="#7c3a0d"/>
+      <stop offset="1" stop-color="#e7a866"/>
+    </linearGradient>
+    <radialGradient id="c-glow" cx=".28" cy=".18" r=".72">
+      <stop offset="0" stop-color="#f0ad69" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#c8742b" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#c8742b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c-gauge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/>
+      <stop offset=".7" stop-color="#e6d8c6"/>
+      <stop offset="1" stop-color="#b6a28b"/>
+    </linearGradient>
+    <filter id="c-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="c-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+    </filter>
+    <clipPath id="c-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#c-frame)">
+    <rect width="1600" height="1000" fill="url(#c-bg)"/>
+    <rect width="1600" height="1000" fill="url(#c-glow)"/>
+    <path d="M0 810h1600v190H0Z" fill="#0c0f12" opacity=".55"/>
+    <ellipse cx="760" cy="880" rx="560" ry="70" fill="#050607" opacity=".65" filter="url(#c-blur)"/>
+    <path d="M120 1000V660c0-54 44-98 98-98h310c54 0 98 44 98 98v184" fill="none" stroke="url(#c-copper)" stroke-width="74" stroke-linecap="round"/>
+    <path d="M626 760h300c54 0 98 44 98 98v142" fill="none" stroke="url(#c-copper-2)" stroke-width="58" stroke-linecap="round"/>
+    <path d="M1024 1000V770c0-54 44-98 98-98h250" fill="none" stroke="url(#c-copper)" stroke-width="48" stroke-linecap="round"/>
+    <path d="M150 730V460c0-54 44-98 98-98h210" fill="none" stroke="url(#c-copper-2)" stroke-width="40" stroke-linecap="round"/>
+    <path d="M458 362h180c54 0 98 44 98 98v92" fill="none" stroke="url(#c-copper)" stroke-width="40" stroke-linecap="round"/>
+    <circle cx="736" cy="590" r="58" fill="url(#c-copper)"/>
+    <circle cx="736" cy="590" r="26" fill="#67300b"/>
+    <path d="M700 590h72M736 554v72" stroke="#f4bd84" stroke-width="6" opacity=".65"/>
+    <path d="M1320 590c0 44-36 80-80 80s-80-36-80-80 36-80 80-80 80 36 80 80Z" fill="#8e4214"/>
+    <circle cx="1240" cy="590" r="80" fill="none" stroke="url(#c-copper)" stroke-width="18"/>
+    <path d="M1240 590v-52M1240 590l38 20" stroke="#f8f4ee" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="1240" cy="590" r="8" fill="#20252b"/>
+    <path d="M218 1000V700" stroke="#f8f4ee" stroke-opacity=".16" stroke-width="4"/>
+    <path d="M258 760h-80" stroke="#f8f4ee" stroke-opacity=".12" stroke-width="4"/>
+    <g>
+      <path d="M1180 300c0 0 22-58 72-58s72 58 72 58" fill="none" stroke="url(#c-copper)" stroke-width="24" stroke-linecap="round"/>
+      <path d="M1210 300v120M1294 300v120" stroke="url(#c-copper)" stroke-width="22" stroke-linecap="round"/>
+      <rect x="1180" y="300" width="144" height="30" rx="15" fill="url(#c-copper)"/>
+    </g>
+    <g fill="#f8f4ee">
+      <circle cx="1148" cy="760" r="9" opacity=".7"/>
+      <circle cx="1108" cy="832" r="5" opacity=".5"/>
+      <circle cx="1372" cy="690" r="6" opacity=".55"/>
+      <circle cx="422" cy="820" r="7" opacity=".45"/>
+    </g>
+    <path d="M0 0h620L260 1000H0Z" fill="#fffdf9" opacity=".035"/>
+    <path d="M900 0h300L900 1000H600Z" fill="#fffdf9" opacity=".025"/>
+    <rect width="1600" height="1000" filter="url(#c-noise)" opacity=".2" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".13"/>
+  </g>
+</svg>

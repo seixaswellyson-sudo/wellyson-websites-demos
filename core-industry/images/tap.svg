@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Copper tap over a stone basin with green tiled wall">
+  <defs>
+    <linearGradient id="t-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#33403c"/>
+      <stop offset=".5" stop-color="#25312e"/>
+      <stop offset="1" stop-color="#141b19"/>
+    </linearGradient>
+    <linearGradient id="t-cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf9"/>
+      <stop offset=".5" stop-color="#f0e5d7"/>
+      <stop offset="1" stop-color="#c8b49f"/>
+    </linearGradient>
+    <linearGradient id="t-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9ae"/>
+      <stop offset=".2" stop-color="#e19a52"/>
+      <stop offset=".52" stop-color="#ad571b"/>
+      <stop offset=".78" stop-color="#e7a866"/>
+      <stop offset="1" stop-color="#7b3609"/>
+    </linearGradient>
+    <linearGradient id="t-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f4ee" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#f8f4ee" stop-opacity=".06"/>
+    </linearGradient>
+    <radialGradient id="t-glow" cx=".22" cy=".06" r=".75">
+      <stop offset="0" stop-color="#ffe3b8" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#c8742b" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#c8742b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="t-blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="t-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <pattern id="t-tiles" width="200" height="132" patternUnits="userSpaceOnUse">
+      <rect width="200" height="132" fill="#2d3a36"/>
+      <rect x="5" y="5" width="190" height="122" rx="6" fill="#394743"/>
+      <rect x="8" y="8" width="184" height="116" rx="4" fill="none" stroke="#f8f4ee" stroke-opacity=".055" stroke-width="1.5"/>
+      <path d="M24 34c52 16 112 8 152 32" stroke="#f8f4ee" stroke-opacity=".04" stroke-width="16"/>
+    </pattern>
+    <clipPath id="t-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#t-frame)">
+    <rect width="1600" height="1000" fill="url(#t-bg)"/>
+    <rect y="50" width="1600" height="840" fill="url(#t-tiles)"/>
+    <rect width="1600" height="1000" fill="url(#t-glow)"/>
+    <path d="M0 820h1600v180H0Z" fill="#1b2320"/>
+    <ellipse cx="800" cy="900" rx="470" ry="55" fill="#0b0e0c" opacity=".55" filter="url(#t-blur)"/>
+    <path d="M300 900V792c0-22 18-40 40-40h620c22 0 40 18 40 40v108Z" fill="url(#t-cream)"/>
+    <ellipse cx="650" cy="792" rx="350" ry="54" fill="#fffdf9"/>
+    <ellipse cx="650" cy="796" rx="300" ry="38" fill="#cdbbaa"/>
+    <ellipse cx="650" cy="800" rx="270" ry="28" fill="#f6ecdf"/>
+    <path d="M300 906h740v22H300Z" fill="#9f8a74"/>
+    <path d="M690 790V420c0-54 44-98 98-98h20v44h-14c-30 0-54 24-54 54v370Z" fill="url(#t-copper)"/>
+    <path d="M804 366c82 0 126 44 126 112v24h-46v-20c0-46-30-72-80-72Z" fill="url(#t-copper)"/>
+    <path d="M882 502h48v44h-48Z" fill="#8e4214"/>
+    <path d="M890 546c0 48 8 74 8 112v62h-14v-62c-2-41-8-65-8-112Z" fill="url(#t-water)"/>
+    <circle cx="706" cy="380" r="30" fill="#8e4214" opacity=".4"/>
+    <circle cx="706" cy="380" r="22" fill="url(#t-copper)"/>
+    <path d="M706 362v36M688 380h36" stroke="#5f2908" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M420 744h70v-48h-70Z" fill="#f8f4ee" opacity=".92"/>
+    <path d="M432 696h46v-14c0-8-6-14-14-14h-18c-8 0-14 6-14 14Z" fill="#c8742b"/>
+    <path d="M1190 820c0-140 10-226 34-296" fill="none" stroke="#4e4a36" stroke-width="6"/>
+    <path d="M1228 544c-30-32-70-28-88 0 24 24 60 26 88 0Z" fill="#5e6547"/>
+    <path d="M1214 620c28-34 66-30 82 0-24 24-56 26-82 0Z" fill="#777b51"/>
+    <path d="M1200 700c-30-22-62-12-72 14 24 16 52 10 72-14Z" fill="#565b3e"/>
+    <path d="M1222 760c26-24 56-18 68 6-22 18-48 16-68-6Z" fill="#83875a"/>
+    <path d="M0 0h530L280 1000H0Z" fill="#fffdf9" opacity=".045"/>
+    <rect width="1600" height="1000" filter="url(#t-noise)" opacity=".18" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".14"/>
+  </g>
+</svg>

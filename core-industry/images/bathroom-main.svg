@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Warm bathroom with freestanding tub and arched mirror">
+  <defs>
+    <linearGradient id="b-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf7f0"/>
+      <stop offset=".55" stop-color="#efe4d5"/>
+      <stop offset="1" stop-color="#d9c7b3"/>
+    </linearGradient>
+    <linearGradient id="b-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8f7862"/>
+      <stop offset=".45" stop-color="#6b5847"/>
+      <stop offset="1" stop-color="#3a2f27"/>
+    </linearGradient>
+    <linearGradient id="b-tub" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset=".5" stop-color="#f3e9db"/>
+      <stop offset="1" stop-color="#cbb7a0"/>
+    </linearGradient>
+    <linearGradient id="b-mirror" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfe5e6"/>
+      <stop offset=".45" stop-color="#aeb9bb"/>
+      <stop offset=".7" stop-color="#e9e2d5"/>
+      <stop offset="1" stop-color="#8f9a9b"/>
+    </linearGradient>
+    <linearGradient id="b-copper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6c995"/>
+      <stop offset=".22" stop-color="#d98a43"/>
+      <stop offset=".55" stop-color="#a95418"/>
+      <stop offset=".8" stop-color="#e3a05e"/>
+      <stop offset="1" stop-color="#7c380b"/>
+    </linearGradient>
+    <radialGradient id="b-light" cx=".18" cy=".08" r=".8">
+      <stop offset="0" stop-color="#fff8e8" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#ffe2b8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="b-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="b-blur-sm" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="b-noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+    </filter>
+    <pattern id="b-flutes" width="18" height="600" patternUnits="userSpaceOnUse">
+      <rect width="18" height="600" fill="#e9edE9" opacity=".42"/>
+      <rect x="3" width="2" height="600" fill="#fffdf9" opacity=".8"/>
+      <rect x="15" width="2" height="600" fill="#9ba7a5" opacity=".45"/>
+    </pattern>
+    <clipPath id="b-frame"><rect width="1600" height="1000"/></clipPath>
+  </defs>
+  <g clip-path="url(#b-frame)">
+    <rect width="1600" height="1000" fill="url(#b-wall)"/>
+    <rect width="1600" height="660" fill="url(#b-light)"/>
+    <path d="M0 610h1600v390H0Z" fill="url(#b-floor)"/>
+    <path d="M0 610h1600v22H0Z" fill="#f8f4ee" opacity=".28"/>
+    <g opacity=".32" stroke="#8b725b" stroke-width="2">
+      <path d="M0 690h1600M0 790h1600M0 900h1600"/>
+      <path d="M140 610v390M420 610v390M740 610v390M1040 610v390M1340 610v390"/>
+    </g>
+    <path d="M860 218c0-86 70-156 156-156s156 70 156 156v420H860Z" fill="url(#b-mirror)"/>
+    <path d="M860 218c0-86 70-156 156-156s156 70 156 156v420H860Z" fill="none" stroke="#b77a3b" stroke-width="8"/>
+    <path d="M880 218c0-75 61-136 136-136s136 61 136 136v400H880Z" fill="none" stroke="#fffdf9" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M887 470c64-98 140-120 230-70v238H887Z" fill="#f8f4ee" opacity=".22"/>
+    <ellipse cx="1016" cy="560" rx="150" ry="80" fill="#fffdf9" opacity=".13"/>
+    <rect x="1200" y="190" width="290" height="620" fill="url(#b-flutes)"/>
+    <rect x="1200" y="190" width="290" height="620" fill="none" stroke="#9b9b8e" stroke-opacity=".45" stroke-width="3"/>
+    <path d="M1200 190h290v620h-290Z" fill="#dfe7e3" opacity=".12"/>
+    <path d="M1120 810h420" stroke="#2f2822" stroke-width="10" opacity=".28"/>
+    <ellipse cx="700" cy="860" rx="390" ry="62" fill="#1b1713" opacity=".42" filter="url(#b-blur)"/>
+    <path d="M290 686c0 120 52 196 166 196h260c114 0 166-76 166-196Z" fill="url(#b-tub)"/>
+    <ellipse cx="586" cy="686" rx="296" ry="72" fill="#fbf5ea"/>
+    <ellipse cx="586" cy="688" rx="252" ry="49" fill="#d8c8b5"/>
+    <ellipse cx="586" cy="692" rx="220" ry="38" fill="#f3e9da"/>
+    <path d="M342 700c-12 74 28 108 90 108h306c62 0 102-34 90-108" fill="none" stroke="#fffdf9" stroke-opacity=".55" stroke-width="6"/>
+    <path d="M292 864h-44v-22h44M884 864h44v-22h-44" stroke="#c8742b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M960 840V690c0-30 24-54 54-54h12v36h-8c-12 0-22 10-22 22v146Z" fill="url(#b-copper)"/>
+    <path d="M1004 650c0-46 34-82 80-82h22v38h-18c-24 0-44 20-44 44Z" fill="url(#b-copper)"/>
+    <path d="M1098 606c38 0 62 20 62 50v14h-34v-10c0-14-12-24-28-24Z" fill="url(#b-copper)"/>
+    <path d="M1114 670c0 48 10 74 10 102" stroke="#f8f4ee" stroke-opacity=".35" stroke-width="5"/>
+    <g>
+      <path d="M220 872c0-92 10-166 34-232" fill="none" stroke="#5b4a39" stroke-width="6"/>
+      <path d="M254 662c-28-34-70-34-94-6 22 28 60 34 94 6Z" fill="#6c704c"/>
+      <path d="M242 718c26-36 68-38 92-10-24 32-60 36-92 10Z" fill="#7f8358"/>
+      <path d="M228 770c-30-24-66-14-78 12 26 20 58 14 78-12Z" fill="#5d6142"/>
+      <path d="M244 824c26-26 60-22 74 2-22 22-52 20-74-2Z" fill="#898c60"/>
+      <path d="M272 614c-2-30 12-54 34-56 4 24-10 48-34 56Z" fill="#9a9b6c"/>
+    </g>
+    <path d="M0 0h700L380 1000H0Z" fill="#fffdf9" opacity=".06"/>
+    <path d="M720 0h340L700 1000H420Z" fill="#fffdf9" opacity=".04"/>
+    <rect width="1600" height="1000" filter="url(#b-noise)" opacity=".18" style="mix-blend-mode:overlay"/>
+    <rect x="28" y="28" width="1544" height="944" fill="none" stroke="#f8f4ee" stroke-opacity=".16"/>
+  </g>
+</svg>

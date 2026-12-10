@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">
+<rect width="1200" height="800" fill="#f2efe4"/>
+<line x1="0" y1="0" x2="0" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="100" y1="0" x2="100" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="200" y1="0" x2="200" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="400" y1="0" x2="400" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="500" y1="0" x2="500" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="600" y1="0" x2="600" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="700" y1="0" x2="700" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="800" y1="0" x2="800" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="900" y1="0" x2="900" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="1000" y1="0" x2="1000" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="1100" y1="0" x2="1100" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="1200" y1="0" x2="1200" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="0" x2="1200" y2="0" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="100" x2="1200" y2="100" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="200" x2="1200" y2="200" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="300" x2="1200" y2="300" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="400" x2="1200" y2="400" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="500" x2="1200" y2="500" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="600" x2="1200" y2="600" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="700" x2="1200" y2="700" stroke="rgba(10,13,11,0.07)" stroke-width="1"/><line x1="0" y1="800" x2="1200" y2="800" stroke="rgba(10,13,11,0.07)" stroke-width="1"/>
+<text x="72" y="92" fill="#0a0d0b" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="4">US30</text>
+<text x="1128" y="92" fill="#0a0d0b" font-family="Anton, sans-serif" font-size="30" letter-spacing="1" text-anchor="end">T4L</text>
+<line x1="72" y1="124" x2="1128" y2="124" stroke="rgba(10,13,11,0.16)" stroke-width="1"/>
+<text x="72" y="300" fill="#0a0d0b" font-family="Anton, sans-serif" font-size="170" letter-spacing="-2">JOURNAL</text>
+<text x="72" y="350" fill="#0a0d0b" opacity="0.55" font-family="JetBrains Mono, monospace" font-size="20" letter-spacing="5">REVIEW THE PROCESS, NOT THE PROFIT</text>
+<line x1="72" y1="484" x2="1128" y2="484" stroke="#0a0d0b" stroke-width="1" opacity="0.22"/>
+<text x="72" y="440" fill="#0a0d0b" font-family="JetBrains Mono, monospace" font-size="18" opacity="0.55">01</text>
+<rect x="140" y="420" width="300" height="20" fill="#0a0d0b" opacity="0.12"/>
+<rect x="640" y="420" width="126" height="20" fill="#0a0d0b" opacity="0.08"/>
+<circle cx="1104" cy="430" r="9" fill="#c8f45a" stroke="#0a0d0b" stroke-width="1.5"/>
+<line x1="72" y1="564" x2="1128" y2="564" stroke="#0a0d0b" stroke-width="1" opacity="0.22"/>
+<text x="72" y="520" fill="#0a0d0b" font-family="JetBrains Mono, monospace" font-size="18" opacity="0.55">02</text>
+<rect x="140" y="500" width="220" height="20" fill="#0a0d0b" opacity="0.12"/>
+<rect x="640" y="500" width="92.39999999999999" height="20" fill="#0a0d0b" opacity="0.08"/>
+<circle cx="1104" cy="510" r="9" fill="none" stroke="#0a0d0b" stroke-width="1.5"/>
+<line x1="72" y1="644" x2="1128" y2="644" stroke="#0a0d0b" stroke-width="1" opacity="0.22"/>
+<text x="72" y="600" fill="#0a0d0b" font-family="JetBrains Mono, monospace" font-size="18" opacity="0.55">03</text>
+<rect x="140" y="580" width="340" height="20" fill="#0a0d0b" opacity="0.12"/>
+<rect x="640" y="580" width="142.79999999999998" height="20" fill="#0a0d0b" opacity="0.08"/>
+<circle cx="1104" cy="590" r="9" fill="#c8f45a" stroke="#0a0d0b" stroke-width="1.5"/>
+<line x1="72" y1="692" x2="1128" y2="692" stroke="rgba(10,13,11,0.16)" stroke-width="1"/>
+<text x="72" y="738" fill="#0a0d0b" font-family="JetBrains Mono, monospace" font-size="19" letter-spacing="4">THE JOURNAL</text>
+<text x="1128" y="738" fill="#0a0d0b" font-family="JetBrains Mono, monospace" font-size="19" letter-spacing="3" text-anchor="end">T4L / 01</text>
+</svg>
