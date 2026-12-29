@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nailed by Emily — Natural nail artist, Leeds</title>
+<meta name="description" content="Emily — mobile nail artist in Leeds. Builder gel, structured manicures and hand-painted nail art. Natural nails only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#140d18; --ink-2:#1d1424; --cream:#fdf3ef; --pink:#ff9fbb; --lilac:#b79cff;
+  --mint:#8ff0d8; --gold:#f0c9a0; --line:rgba(253,243,239,.14);
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- aurora + spotlight hero ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.aurora{position:absolute;inset:-10%;z-index:-2;filter:blur(60px);opacity:.85}
+.aurora span{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.a1{width:52vmax;height:52vmax;left:-8vmax;top:-10vmax;background:radial-gradient(circle at 40% 40%,#ff7fae,transparent 62%);animation:drift1 22s ease-in-out infinite alternate}
+.a2{width:46vmax;height:46vmax;right:-10vmax;top:6vmax;background:radial-gradient(circle at 50% 50%,#8d6bff,transparent 60%);animation:drift2 26s ease-in-out infinite alternate}
+.a3{width:40vmax;height:40vmax;left:28%;bottom:-16vmax;background:radial-gradient(circle at 50% 50%,#5ce0c0,transparent 62%);animation:drift3 30s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(14vmax,8vmax,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-12vmax,10vmax,0) scale(.9)}}
+@keyframes drift3{to{transform:translate3d(8vmax,-12vmax,0) scale(1.2)}}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(320px 320px at var(--mx,50%) var(--my,30%),rgba(255,255,255,.10),transparent 70%);
+  transition:background .12s linear}
+.grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.35'/></svg>")}
+.hero__inner{position:relative;padding:120px 0 clamp(48px,7vw,84px)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(253,243,239,.72);border:1px solid var(--line);border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px)}
+.eyebrow b{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink)}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.02em;
+  font-size:clamp(2.7rem,8vw,6.4rem);line-height:.95;margin:22px 0 0}
+h1 em{font-style:italic;background:linear-gradient(100deg,#ffd7e4,#ffa3c2 30%,#c9b0ff 60%,#9ff0dd);
+  -webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;animation:sheen 9s linear infinite}
+@keyframes sheen{to{background-position:220% 0}}
+.lede{max-width:46ch;margin-top:22px;font-size:clamp(1rem,1.6vw,1.16rem);color:rgba(253,243,239,.8)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;text-decoration:none;
+  font-size:.92rem;font-weight:600;letter-spacing:.01em;transition:transform .25s,box-shadow .25s,background .25s}
+.btn--solid{background:var(--cream);color:#1a1220;box-shadow:0 12px 40px -12px rgba(255,159,187,.7)}
+.btn--solid:hover{transform:translateY(-2px);box-shadow:0 18px 50px -12px rgba(255,159,187,.9)}
+.btn--ghost{border:1px solid var(--line);color:var(--cream)}
+.btn--ghost:hover{background:rgba(253,243,239,.06)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:clamp(40px,7vw,72px);
+  border-top:1px solid var(--line);padding-top:26px}
+.stats div{padding-right:18px}
+.stats strong{display:block;font-family:Fraunces,serif;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:500}
+.stats span{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(253,243,239,.55)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between;margin-bottom:clamp(28px,4vw,52px)}
+h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;letter-spacing:-.015em}
+.sec-head p{max-width:38ch;color:rgba(253,243,239,.62);font-size:.95rem}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{position:relative;border:1px solid var(--line);border-radius:20px;padding:26px 24px;background:rgba(255,255,255,.025);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s,border-color .35s;overflow:hidden}
+.card:hover{transform:translateY(-4px);background:rgba(255,255,255,.05);border-color:rgba(255,159,187,.4)}
+.card h3{font-family:Fraunces,serif;font-weight:500;font-size:1.24rem;margin-bottom:8px}
+.card p{font-size:.93rem;color:rgba(253,243,239,.68)}
+.card .num{font-size:.72rem;letter-spacing:.2em;color:var(--pink);margin-bottom:14px;display:block}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.swatch{aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden;border:1px solid var(--line);display:flex;align-items:end;padding:14px;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(20,13,24,.72)}
+.swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 42%);opacity:.5}
+.s1{background:linear-gradient(140deg,#f6dfe6,#e9c3d3 40%,#b9a4c9)}
+.s2{background:linear-gradient(140deg,#fffaf5,#f2d9c8 45%,#d9b39a)}
+.s3{background:linear-gradient(140deg,#d9fff4,#a9e8d6 40%,#6fc7b6)}
+.s4{background:conic-gradient(from 210deg,#f9d8e4,#cbb6ff,#9ff0dd,#f9d8e4)}
+.s5{background:linear-gradient(140deg,#2b1b2c,#6b4a63 55%,#e3a9bd)}
+.s6{background:linear-gradient(140deg,#ffe9f1 0 46%,#fff 46% 54%,#f3d9c6 54%)}
+.steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:18px}
+.step h4{font-family:Fraunces,serif;font-weight:500;font-size:1.05rem;margin:10px 0 6px}
+.step p{font-size:.9rem;color:rgba(253,243,239,.62)}
+.step::before{counter-increment:s;content:"0" counter(s);font-size:.72rem;letter-spacing:.2em;color:rgba(253,243,239,.4)}
+.band{background:linear-gradient(180deg,rgba(255,159,187,.10),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote{font-family:Fraunces,serif;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.25;max-width:24ch;font-weight:300}
+.quote em{color:var(--pink);font-style:italic}
+.two{display:grid;gap:clamp(24px,5vw,64px);grid-template-columns:1.1fr .9fr;align-items:center}
+@media(max-width:780px){.two{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,38px);background:rgba(255,255,255,.03)}
+.panel h3{font-family:Fraunces,serif;font-weight:500;font-size:1.5rem;margin-bottom:12px}
+.panel ul{list-style:none;display:grid;gap:10px;margin-top:16px}
+.panel li{display:flex;gap:10px;font-size:.94rem;color:rgba(253,243,239,.75)}
+.panel li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);margin-top:9px;flex:0 0 auto}
+footer{padding:clamp(40px,6vw,72px) 0;border-top:1px solid var(--line);font-size:.82rem;color:rgba(253,243,239,.5)}
+footer .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+footer a{color:rgba(253,243,239,.78)}
+.tag{position:fixed;right:16px;bottom:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 14px;border-radius:999px;background:rgba(20,13,24,.82);border:1px solid var(--line);backdrop-filter:blur(10px);
+  font-size:.72rem;letter-spacing:.06em;text-decoration:none;color:rgba(253,243,239,.85)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <span class="eyebrow"><b></b> Leeds &middot; mobile nail artist</span>
+    <h1>Natural nails,<br><em>properly done.</em></h1>
+    <p class="lede">Builder gel, structured manicures and hand-painted art on your own nails — never extensions. Emily brings the studio to you, across Leeds.</p>
+    <div class="cta">
+      <a class="btn btn--solid" href="https://www.instagram.com/nailed_byemily/" target="_blank" rel="noopener">Book on Instagram →</a>
+      <a class="btn btn--ghost" href="#work">See the work</a>
+    </div>
+    <div class="stats">
+      <div><strong>11.7k</strong><span>following the work</span></div>
+      <div><strong>2023 &amp; 2024</strong><span>Scratch Stars finalist</span></div>
+      <div><strong>0</strong><span>extensions, ever</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Sets that grow out<br>without wrecking your nails.</h2>
+      <p>Every appointment starts with your natural nail: shape, strength, then colour. If your nails need a break, that is the plan we make.</p>
+    </div>
+    <div class="swatches" aria-label="Recent set styles">
+      <div class="swatch s1">soft chrome</div>
+      <div class="swatch s2">milky french</div>
+      <div class="swatch s3">jelly gloss</div>
+      <div class="swatch s4">aura fade</div>
+      <div class="swatch s5">sheer noir</div>
+      <div class="swatch s6">classic tip</div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>The menu</h2><p>Mobile across Leeds. Message for the current price list and the next free slot.</p></div>
+    <div class="grid">
+      <article class="card"><span class="num">01</span><h3>Builder gel overlay</h3><p>Strength and a clean apex on your own nails, so they can actually grow.</p></article>
+      <article class="card"><span class="num">02</span><h3>Structured manicure</h3><p>Cuticle work, shaping and a gel colour that holds its shine for weeks.</p></article>
+      <article class="card"><span class="num">03</span><h3>Hand-painted art</h3><p>Chrome, aura, micro-french, tiny line work — designed with you at the table.</p></article>
+      <article class="card"><span class="num">04</span><h3>Removal &amp; repair</h3><p>Careful soak-off and rebuilding after a bad set elsewhere. No drills on damage.</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2 class="quote">“If it isn't right for your natural nail, <em>it doesn't go on it.</em>”</h2>
+      <p class="lede" style="margin-top:26px">Emily is a gel nail creator and two-time Scratch Stars finalist, working mobile around Leeds. The kit comes to your kitchen, your office or your hotel — same lamp, same tools, same standard every time.</p>
+    </div>
+    <div class="panel">
+      <h3>How booking works</h3>
+      <ul>
+        <li>Message on Instagram with a rough idea and a photo if you have one.</li>
+        <li>You get a slot, a price and a time window — Emily travels to you.</li>
+        <li>First appointment includes a short nail health check.</li>
+        <li>Aftercare card and a top-up date before you leave.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="steps">
+      <div class="step"><h4>Mobile, properly</h4><p>Table, lamp, extraction and sterile tools arrive with the appointment.</p></div>
+      <div class="step"><h4>One client at a time</h4><p>No waiting room, no rushing you out for the next set.</p></div>
+      <div class="step"><h4>Built to last</h4><p>Structure first, so a set still looks good at week three.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>Nailed by Emily — Leeds, UK. <a href="https://www.instagram.com/nailed_byemily/" target="_blank" rel="noopener">@nailed_byemily</a></span>
+    <span>Concept site by Wellyson Seixas · <a href="https://seixaswellyson-sudo.github.io/wellyson-websites/pf-showcase.html" target="_blank" rel="noopener">more work</a> · +55 47 9286-1630</span>
+  </div>
+  <div class="wrap" style="margin-top:16px;font-size:.75rem;opacity:.75">Sample design, not the official site of Nailed by Emily. Built as a preview of what a site could look like.</div>
+</footer>
+
+<a class="tag" href="https://www.instagram.com/nailed_byemily/" target="_blank" rel="noopener">✳ sample site — say hi on Instagram</a>
+
+<script>
+(function(){
+  var spot=document.getElementById('spot');
+  var hero=document.querySelector('.hero');
+  if(!spot||!hero) return;
+  var raf=null;
+  hero.addEventListener('pointermove',function(e){
+    if(raf) return;
+    raf=requestAnimationFrame(function(){
+      var r=hero.getBoundingClientRect();
+      spot.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      spot.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+      raf=null;
+    });
+  });
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform='none'; io.unobserve(en.target);} });
+  },{threshold:.15});
+  document.querySelectorAll('.card,.swatch,.step,.panel').forEach(function(el){
+    el.style.opacity=0; el.style.transform='translateY(18px)'; el.style.transition='opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
