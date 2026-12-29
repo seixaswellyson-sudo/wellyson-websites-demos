@@ -60,7 +60,12 @@ h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(1.8rem
 @media(max-width:800px){.split{grid-template-columns:1fr}}
 .photo{border-radius:26px;aspect-ratio:4/5;border:1px solid var(--line);position:relative;overflow:hidden;
   background:radial-gradient(120% 90% at 20% 10%,#e6b49f33,transparent 60%),radial-gradient(100% 80% at 90% 90%,#7d4a6355,transparent 60%),linear-gradient(160deg,#2a1e26,#170f16)}
-.photo::after{content:"";position:absolute;inset:18px;border:1px solid rgba(251,242,236,.16);border-radius:18px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.photo::after{content:"";position:absolute;inset:18px;border:1px solid rgba(251,242,236,.28);border-radius:18px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:clamp(26px,4vw,44px)}
+.strip figure{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.strip figure:hover img{transform:scale(1.05)}
 .photo span{position:absolute;left:26px;bottom:26px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:rgba(251,242,236,.9)}
 .list{list-style:none;display:grid;gap:12px;margin-top:22px}
 .list li{display:flex;gap:12px;font-size:.95rem;color:var(--dim)}
@@ -117,12 +122,17 @@ footer a{color:rgba(251,242,236,.82)}
       <article><h3>Spray tans</h3><p>Custom depth, applied evenly, with the guide colour you actually asked for.</p></article>
       <article><h3>Pedicure</h3><p>Hard skin, cuticles and colour — the appointment everyone leaves too long.</p></article>
     </div>
+    <div class="strip">
+      <figure><img src="clm-2.jpg" alt="Lash lift result at CLM Beauty" loading="lazy"></figure>
+      <figure><img src="clm-1.jpg" alt="CLM Beauty Therapy studio sign" loading="lazy"></figure>
+      <figure><img src="clm-4.jpg" alt="Client in the CLM Beauty studio" loading="lazy"></figure>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap split">
-    <div class="photo"><span>The Beauty Garden, Hucknall</span></div>
+    <div class="photo"><img src="clm-3.jpg" alt="CLM Beauty treatment room in Hucknall" loading="lazy"><span>The Beauty Garden, Hucknall</span></div>
     <div>
       <span class="kicker">Meet Chyanelle</span>
       <h2>A therapist's own room,<br>not a conveyor belt.</h2>
