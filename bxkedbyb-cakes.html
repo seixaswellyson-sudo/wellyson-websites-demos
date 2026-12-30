@@ -345,5 +345,99 @@ h2 span{display:block}
 })();
 </script>
 
+<!-- bb-motion v1 : scroll reveals, parallax, progress bar, hero tilt -->
+<style>
+#bbProg{position:fixed;top:0;left:0;right:0;height:3px;z-index:2147483000;pointer-events:none;
+  background:linear-gradient(90deg,#b03a55,#f0c3cd);transform-origin:0 50%;transform:scaleX(0);
+  transition:transform .12s linear}
+.bbm-on .bbm-r{opacity:0;transform:translateY(18px);
+  transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.bbm-on .bbm-r.bbm-in{opacity:1;transform:none}
+.bbm-par{will-change:transform}
+.bbm-zoom{overflow:hidden}
+.bbm-zoom img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover) and (pointer:fine){.bbm-zoom:hover img{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){
+  .bbm-on .bbm-r{opacity:1!important;transform:none!important;transition:none!important}
+  .bbm-par{transform:none!important}
+  #bbProg{display:none}
+}
+</style>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar=document.createElement('div'); bar.id='bbProg'; document.body.appendChild(bar);
+  function onScrollBar(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+  }
+  document.addEventListener('scroll',onScrollBar,{passive:true}); onScrollBar();
+  if(reduce) return;
+
+  function start(){
+    var hero=document.getElementById('bbHero');
+    var targets=[], all=document.querySelectorAll('h1,h2,h3,p,figure,img,blockquote');
+    for(var i=0;i<all.length;i++){
+      var e=all[i];
+      if(hero && hero.contains(e)) continue;
+      if(e.closest('#bbProg')) continue;
+      var cs=getComputedStyle(e);
+      if(cs.position==='fixed'||cs.position==='sticky') continue;
+      var r=e.getBoundingClientRect();
+      if(r.width<40||r.height<12) continue;
+      targets.push(e);
+    }
+    document.documentElement.classList.add('bbm-on');
+    targets.forEach(function(e){ e.classList.add('bbm-r'); });
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('bbm-in'); io.unobserve(en.target); }
+      });
+    },{rootMargin:'-6% 0px -10% 0px',threshold:0.01});
+    targets.forEach(function(e){ io.observe(e); });
+
+    // parallax on sizeable images
+    var pars=[];
+    var imgs=document.querySelectorAll('img');
+    for(var k=0;k<imgs.length;k++){
+      var im=imgs[k]; if(hero&&hero.contains(im)) continue;
+      var rr=im.getBoundingClientRect(); if(rr.height<180) continue;
+      im.classList.add('bbm-par'); pars.push(im);
+      var holder=im.parentElement;
+      if(holder && getComputedStyle(holder).overflow!=='visible') holder.classList.add('bbm-zoom');
+    }
+    var tick=false;
+    function parallax(){
+      var vh=window.innerHeight;
+      for(var j=0;j<pars.length;j++){
+        var el=pars[j], r=el.getBoundingClientRect();
+        if(r.bottom<-200||r.top>vh+200) continue;
+        var mid=r.top+r.height/2-vh/2;
+        var y=Math.max(-18,Math.min(18,-mid*0.06));
+        el.style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';
+      }
+      tick=false;
+    }
+    document.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(parallax); } },{passive:true});
+    parallax();
+
+    // pointer tilt on the hero cards (desktop only)
+    if(window.matchMedia('(hover:hover) and (pointer:fine)').matches && hero){
+      var cards=hero.querySelectorAll('.bbh-card');
+      window.addEventListener('pointermove',function(ev){
+        var cx=window.innerWidth/2, cy=window.innerHeight/2;
+        var dx=(ev.clientX-cx)/cx, dy=(ev.clientY-cy)/cy;
+        cards.forEach(function(c,i){
+          var s=i?0.6:1;
+          c.style.transform='perspective(900px) rotateY('+(dx*4*s).toFixed(2)+'deg) rotateX('+(-dy*4*s).toFixed(2)+'deg) translateZ(0)';
+        });
+      },{passive:true});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(start,600); });
+  else setTimeout(start,600);
+})();
+</script>
+
 </body>
 </html>
