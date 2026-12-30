@@ -144,5 +144,73 @@ h2 span{display:block}
 </head>
 <body>
 <div id="root"></div>
+<!-- nailed-audit v1 -->
+<style id="nailed-audit-css">
+.hrh-root{--ne-title-op:1}
+.hrh-line,.hrh-port{opacity:var(--ne-title-op)!important}
+.hrh-nav a,.hrh-links a,.foot a,.foot__note{display:inline-flex;align-items:center;min-height:44px}
+.hrh-foot a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:720px){
+  .cta{min-height:52px}
+  .cookie button{min-height:44px}
+  .hrh-nav{font-size:12px}
+}
+</style>
+<script id="nailed-audit-js">
+(function(){
+  var CAPS={"ne-1.jpg":"Nude + line art","ne-2.jpg":"Soft blue + speckle","ne-3.jpg":"Silver mix","ne-4.jpg":"Blue glitter","ne-5.jpg":"Gloss noir"};
+  var started=false;
+  function relabel(){
+    var cards=document.querySelectorAll('.hrh-card');
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i], img=c.querySelector('img'), cap=c.querySelector('.hrh-cap');
+      if(!img||!cap) continue;
+      var src=(img.getAttribute('src')||'').split('?')[0].split('/').pop();
+      var name=CAPS[src];
+      if(name){
+        var sp=cap.firstElementChild;
+        if(sp&&sp.textContent.trim()!==name) sp.textContent=name;
+        if(img.getAttribute('alt')!==name) img.setAttribute('alt',name);
+      }
+    }
+  }
+  function logo(){
+    var nav=document.querySelector('.hrh-nav a');
+    var root=document.querySelector('.hrh-root');
+    if(root&&!root.id) root.id='top';
+    if(nav&&nav.getAttribute('href')==='#') nav.setAttribute('href','#top');
+  }
+  function start(){
+    if(started) return; started=true;
+    relabel(); logo();
+    var lines=[].slice.call(document.querySelectorAll('.hrh-line'));
+    var port=document.querySelector('.hrh-port');
+    var cards=[].slice.call(document.querySelectorAll('.hrh-card'));
+    var last=-1;
+    function tick(){
+      var m=0;
+      for(var i=0;i<cards.length;i++){
+        var o=parseFloat(getComputedStyle(cards[i]).opacity)||0;
+        if(o>m) m=o;
+      }
+      var k=(m-0.12)/0.5; if(k<0)k=0; if(k>1)k=1;
+      var op=Math.round((1-k)*1000)/1000;
+      if(op!==last){
+        last=op;
+        var root=document.querySelector('.hrh-root');
+        if(root) root.style.setProperty('--ne-title-op',String(op));
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    if(document.querySelector('.hrh-card')&&document.querySelector('.hrh-line')){ clearInterval(iv); start(); }
+    else if(tries>120){ clearInterval(iv); }
+  },100);
+})();
+</script>
 </body>
 </html>
