@@ -154,6 +154,39 @@ h1 span,h2 span{display:block}
 <body>
 <div id="root"></div>
 <!-- hero-upgrade v1 -->
+<script id="hero-upgrade-js">
+(function(){
+  var v=null, locked=true;
+  function patch(){
+    var el=document.querySelector('video');
+    if(!el) return false;
+    if(el.__mlPatch) { v=el; return true; }
+    v=el;
+    var d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'currentTime');
+    Object.defineProperty(el,'currentTime',{configurable:true,
+      get:function(){ return d.get.call(el); },
+      set:function(x){ if(locked) return; d.set.call(el,x); }});
+    el.__mlPatch=1; el.muted=true; el.loop=true; el.setAttribute('playsinline','');
+    var pr=el.play(); if(pr&&pr.catch) pr.catch(function(){});
+    return true;
+  }
+  patch();
+  var iv=setInterval(function(){ patch(); },150);
+  setInterval(function(){ if(locked&&v&&v.paused){ var q=v.play(); if(q&&q.catch) q.catch(function(){}); } },350);
+  function release(){
+    if(!locked) return; locked=false;
+    try{ if(v) v.pause(); }catch(e){}
+    window.removeEventListener('wheel',release,true);
+    window.removeEventListener('touchstart',release,true);
+    window.removeEventListener('pointerdown',release,true);
+    window.removeEventListener('keydown',release,true);
+  }
+  window.addEventListener('wheel',release,{passive:true,capture:true});
+  window.addEventListener('touchstart',release,{passive:true,capture:true});
+  window.addEventListener('pointerdown',release,{capture:true});
+  window.addEventListener('keydown',release,{capture:true});
+})();
+</script>
 <style id="hero-upgrade-css">
 .hero-plate{animation:plate-cut .3s steps(1,end) 1 both}
 @keyframes plate-cut{0%,38%{opacity:0}38.01%,100%{opacity:1}}
