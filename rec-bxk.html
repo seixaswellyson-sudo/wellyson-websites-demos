@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BxkedbyB — modo gravação</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root{--bg:#0a0a0c;--line:rgba(255,255,255,.10)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:var(--bg);overflow:hidden}
+  body{display:grid;place-items:center;font:14px/1.5 system-ui,-apple-system,sans-serif;color:#fff}
+  #stage{position:relative;width:min(96vw,calc((100vh - 48px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;
+    box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 1px var(--line);background:#fff}
+  iframe{position:absolute;top:0;left:0;width:1440px;height:810px;border:0;transform-origin:0 0}
+  #hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:9px 16px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid var(--line);color:#cfcbc4;font-size:12.5px;letter-spacing:.02em;
+    backdrop-filter:blur(8px);transition:opacity .6s;pointer-events:none}
+  #hint b{color:#fff;font-weight:600}
+  @media (prefers-reduced-motion: reduce){#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="stage"><iframe id="site" src="../bxkedbyb-cakes.html?v=3" scrolling="no" title="BxkedbyB"></iframe></div>
+<div id="hint"><b>Espaço</b> pausa · <b>R</b> recomeça · filme esta tela</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), fr=document.getElementById('site'), hint=document.getElementById('hint');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused=false, raf=null, top=0, dir=1, hold=0;
+
+  function fit(){
+    var s=stage.clientWidth/1440;
+    fr.style.transform='scale('+s+')';
+  }
+  addEventListener('resize',fit); fit();
+
+  function clean(doc){
+    try{
+      var st=doc.createElement('style'); st.textContent='html{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}';
+      doc.head.appendChild(st);
+      [].slice.call(doc.querySelectorAll('a,button,div,span,p')).forEach(function(e){
+        var t=(e.textContent||'').trim();
+        if(t.length<60 && /(concept preview|back to portfolio|got it|allow all|cookie)/i.test(t)){ e.style.setProperty('display','none','important'); }
+      });
+    }catch(err){}
+  }
+
+  fr.addEventListener('load',function(){
+    var w=fr.contentWindow, d=fr.contentDocument;
+    if(!d) return;
+    clean(d);
+    setTimeout(function(){ clean(d); }, 1200);
+    start(w,d);
+  });
+
+  function start(w,d){
+    var speed=0.55;            // px por frame (~33px/s a 60fps)
+    function maxY(){ return Math.max(0, d.documentElement.scrollHeight - 810); }
+    function step(){
+      if(paused){ raf=requestAnimationFrame(step); return; }
+      var m=maxY();
+      if(hold>0){ hold--; }
+      else if(dir>0){
+        top+=speed;
+        if(top>=m){ top=m; dir=-1; hold=150; }   // pausa no fim
+      } else {
+        top=0; dir=1; hold=90;                    // volta ao topo e pausa
+      }
+      w.scrollTo(0,Math.round(top));
+      raf=requestAnimationFrame(step);
+    }
+    if(!reduce) step(); else w.scrollTo(0,0);
+  }
+
+  addEventListener('keydown',function(e){
+    if(e.code==='Space'){ paused=!paused; e.preventDefault(); }
+    if(e.key==='r'||e.key==='R'){ top=0; dir=1; hold=0; paused=false; }
+    if(e.key==='h'||e.key==='H'){ hint.style.opacity = hint.style.opacity==='0' ? '1':'0'; }
+  });
+  setTimeout(function(){ hint.style.opacity='0'; },5000);
+})();
+</script>
+</body>
+</html>
