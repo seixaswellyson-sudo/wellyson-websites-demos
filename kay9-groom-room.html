@@ -176,5 +176,30 @@ h2 span{display:block}
   .hero__row .btn{width:100%;text-align:center;min-height:46px;display:inline-flex;align-items:center;justify-content:center}
 }
 </style>
+<script id="hero-upgrade-js">
+(function(){
+  var bands=[], t0=performance.now();
+  function collect(){
+    var list=document.querySelectorAll('#root [class*="tgh-t-"]');
+    if(list.length!==bands.length){ bands=[].slice.call(list); }
+  }
+  collect();
+  setInterval(collect,1000);
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce) return;
+  function frame(now){
+    var t=(now-t0)/1000;
+    for(var i=0;i<bands.length;i++){
+      var ph=i*1.9;
+      var y=Math.sin(t*0.9+ph)*42;
+      var sc=1+0.05*(0.5-0.5*Math.cos(t*0.9+ph));
+      bands[i].style.translate='0 '+y.toFixed(2)+'px';
+      bands[i].style.scale=sc.toFixed(3);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
