@@ -236,5 +236,32 @@ h2 span{display:block}
 </head>
 <body>
 <div id="root"></div>
+<!-- touch-targets v1 -->
+<style id="touch-targets-css">
+.nav__cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.foot a,.foot__note,a[href*="privacy"],.cookie button{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){.cookie button,.cookie a{min-height:44px}}
+</style>
+<!-- clm-photo-fix v1: remove imagem fabricada (celebridades geradas) da hero -->
+<script id="clm-photo-fix-js">
+(function(){
+  var REPLACE='clm-2.jpg';
+  function fix(){
+    var imgs=document.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var src=imgs[i].getAttribute('src')||'';
+      if(src.indexOf('clm-4.jpg')>-1){
+        var base=src.replace(/clm-4\.jpg.*$/,'');
+        imgs[i].setAttribute('src',base+REPLACE);
+        imgs[i].removeAttribute('srcset');
+        imgs[i].setAttribute('alt','Brow and lash work at CLM Beauty Therapy');
+      }
+    }
+  }
+  fix();
+  var n=0,iv=setInterval(function(){ fix(); if(++n>40) clearInterval(iv); },100);
+  window.addEventListener('load',fix);
+})();
+</script>
 </body>
 </html>
