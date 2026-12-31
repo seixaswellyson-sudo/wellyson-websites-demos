@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vetter &amp; Freitas Metalúrgica · Corte a laser em inox, grelhas e projetos sob medida — Blumenau/SC</title>
+<meta name="description" content="Metalúrgica em Blumenau/SC especializada em corte a laser em inox 304, grelhas personalizadas com a logo da sua empresa ou time e projetos sob medida. Orçamento pelo WhatsApp, envio para todo o Brasil.">
+<meta name="theme-color" content="#08090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#08090b; --ink2:#0f1216; --panel:#141a20;
+    --steel:#c9d2da; --steel2:#8d99a4; --steel3:#5d6771;
+    --paper:#f2f5f7; --line:rgba(201,210,218,.14);
+    --laser:#6fd3ff; --spark:#ff8a3d;
+    --serif:'Archivo',system-ui,sans-serif;
+    --sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+    --pad:clamp(18px,5vw,64px);
+    --maxw:1220px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img,svg{max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--laser);color:#04121a}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--laser);font-weight:600}
+
+  /* ---------- header ---------- */
+  .hdr{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:14px var(--pad);background:rgba(8,9,11,.72);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  .hdr.is-stuck{border-color:var(--line);background:rgba(8,9,11,.92)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);
+    font-weight:800;letter-spacing:.04em;font-size:15px;line-height:1}
+  .brand b{display:block}
+  .brand span{display:block;font-family:var(--sans);font-weight:500;font-size:9px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--steel2);margin-top:4px;white-space:nowrap}
+  .brand__mark{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(111,211,255,.5);border-radius:9px;
+    display:grid;place-items:center;background:linear-gradient(150deg,rgba(111,211,255,.18),rgba(111,211,255,0))}
+  .brand__mark svg{width:18px;height:18px}
+  .nav{display:none;gap:26px;font-size:13.5px;color:var(--steel2)}
+  .nav a{text-decoration:none;transition:color .2s}
+  .nav a:hover{color:var(--paper)}
+  .hdr__cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;
+    background:linear-gradient(135deg,#2ec27e,#1f9d63);color:#fff;text-decoration:none;font-weight:600;font-size:14px;
+    box-shadow:0 10px 26px -14px rgba(46,194,126,.9)}
+  .hdr__cta svg{width:16px;height:16px}
+  @media(min-width:860px){.nav{display:flex}}
+  @media(max-width:520px){.brand span{font-size:8px;letter-spacing:.16em}.brand b{font-size:14px}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
+    padding:120px 0 40px;isolation:isolate}
+  .hero__panel{position:absolute;inset:0;z-index:-2;background:
+    radial-gradient(140% 125% at 74% -6%,rgba(111,211,255,.20),rgba(111,211,255,.05) 55%,transparent 78%),
+    radial-gradient(90% 80% at 8% 96%,rgba(255,138,61,.14),transparent 60%),
+    linear-gradient(180deg,#0a0d11 0%,#0b1015 55%,#08090b 100%)}
+  .hero__plate{position:absolute;inset:0;z-index:-1;opacity:.55;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,#000 18%,#000 46%,rgba(0,0,0,.45) 74%,transparent 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,#000 18%,#000 46%,rgba(0,0,0,.45) 74%,transparent 100%)}
+  .hero__plate svg{width:100%;height:100%;display:block}
+  .laser{position:absolute;left:0;right:0;height:2px;z-index:-1;
+    background:linear-gradient(90deg,transparent,rgba(111,211,255,.05) 12%,rgba(111,211,255,.95) 50%,rgba(111,211,255,.05) 88%,transparent);
+    box-shadow:0 0 22px 3px rgba(111,211,255,.5);animation:scan 6.5s cubic-bezier(.55,0,.45,1) infinite}
+  .laser--2{animation-duration:9s;animation-delay:-3.2s;opacity:.55;height:1px}
+  @keyframes scan{
+    0%{top:8%;opacity:0}
+    12%{opacity:1}
+    50%{top:78%;opacity:1}
+    62%{opacity:0}
+    100%{top:8%;opacity:0}
+  }
+  .hero__inner{position:relative;z-index:2;width:100%}
+  .hero h1{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:.94;
+    font-size:clamp(40px,10.4vw,104px);margin:14px 0 0;text-wrap:balance}
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,#ffffff,#cfe8f8 40%,#7fd6ff 72%,#ffffff);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero__sub{margin:20px 0 0;max-width:52ch;color:#c3ccd4;font-size:clamp(15px,1.7vw,18px)}
+  .hero__row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;
+    border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid transparent;
+    transition:transform .18s ease,box-shadow .25s ease,background .25s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn--wa{background:linear-gradient(135deg,#2ec27e,#1a9a5f);color:#fff;box-shadow:0 16px 34px -18px rgba(46,194,126,.95)}
+  .btn--ghost{border-color:rgba(201,210,218,.28);color:var(--paper);background:rgba(255,255,255,.03)}
+  .btn svg{width:18px;height:18px}
+  .hero__meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:22px;
+    border-top:1px solid var(--line);font-size:13px;color:var(--steel2)}
+  .hero__meta b{display:block;color:var(--paper);font-family:var(--serif);font-size:19px;letter-spacing:.01em}
+  .scroll-hint{display:none}
+  @media(min-width:860px){.scroll-hint{display:flex;align-items:center;gap:10px;margin-top:34px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--steel3)}}
+  .scroll-hint i{display:block;width:46px;height:1px;background:var(--steel3);animation:pull 2.4s ease-in-out infinite}
+  @keyframes pull{0%,100%{transform:scaleX(.4);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}}
+
+  /* ---------- marquee ---------- */
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0e12;overflow:hidden}
+  .strip__row{display:flex;gap:44px;padding:14px 0;white-space:nowrap;width:max-content;
+    animation:slide 26s linear infinite;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--steel2)}
+  .strip__row b{color:var(--laser);font-weight:600}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec{padding:clamp(58px,9vw,110px) 0}
+  .sec__head{display:flex;flex-direction:column;gap:14px;max-width:64ch}
+  .sec h2{font-family:var(--serif);font-weight:800;letter-spacing:-.02em;line-height:1.02;
+    font-size:clamp(28px,4.6vw,50px);margin:0}
+  .sec h2 em{font-style:normal;color:var(--laser)}
+  .sec p.lead{color:#b9c3cb;margin:0;font-size:clamp(15px,1.5vw,17px)}
+
+  .cards{display:grid;gap:14px;margin-top:38px;grid-template-columns:1fr}
+  @media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+  @media(min-width:1000px){.cards{grid-template-columns:repeat(4,1fr)}}
+  .card{position:relative;padding:24px 22px 26px;border:1px solid var(--line);border-radius:18px;
+    background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.012));overflow:hidden;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(111,211,255,.4)}
+  .card__ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:16px;
+    background:rgba(111,211,255,.1);border:1px solid rgba(111,211,255,.28);color:var(--laser)}
+  .card__ico svg{width:20px;height:20px}
+  .card h3{margin:0 0 8px;font-family:var(--serif);font-size:19px;letter-spacing:.01em}
+  .card p{margin:0;color:#aab5be;font-size:14.5px}
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;gap:12px;margin-top:36px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:760px){.gal{grid-template-columns:repeat(3,1fr)}}
+  .tile{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:radial-gradient(120% 120% at 30% 10%,#1b232b,#0d1116 70%);display:grid;place-items:center}
+  .tile svg{width:78%;height:78%;color:#aebbc6;transition:transform .6s cubic-bezier(.2,.8,.2,1),color .4s}
+  .tile:hover svg{transform:scale(1.05) rotate(1.2deg);color:#e6eef4}
+  .tile figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--steel2)}
+  .tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.5));pointer-events:none}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;gap:12px;margin-top:34px;grid-template-columns:1fr}
+  @media(min-width:700px){.steps{grid-template-columns:repeat(4,1fr)}}
+  .step{padding:20px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+  .step b{display:block;font-family:var(--serif);color:var(--laser);font-size:13px;letter-spacing:.18em;margin-bottom:10px}
+  .step h4{margin:0 0 6px;font-size:15.5px}
+  .step p{margin:0;font-size:13.5px;color:#9fabb4}
+
+  /* ---------- about ---------- */
+  .about{display:grid;gap:26px;align-items:center}
+  @media(min-width:900px){.about{grid-template-columns:1.05fr .95fr;gap:54px}}
+  .about__box{border:1px solid var(--line);border-radius:20px;padding:26px;background:
+    radial-gradient(100% 100% at 100% 0,rgba(111,211,255,.1),transparent 60%),rgba(255,255,255,.02)}
+  .about__list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .about__list li{display:flex;gap:12px;font-size:14.5px;color:#b6c0c8}
+  .about__list svg{flex:0 0 18px;width:18px;height:18px;color:var(--laser);margin-top:3px}
+
+  /* ---------- contact ---------- */
+  .cta{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:radial-gradient(90% 140% at 50% 0,rgba(46,194,126,.16),transparent 62%),#0a0e12}
+  .cta__in{display:grid;gap:26px;padding:clamp(52px,8vw,96px) 0}
+  @media(min-width:900px){.cta__in{grid-template-columns:1.1fr .9fr;align-items:center;gap:60px}}
+  .cta h2{font-family:var(--serif);font-weight:800;font-size:clamp(30px,5vw,54px);line-height:1;margin:12px 0 0;letter-spacing:-.02em}
+  .cta p{color:#b7c1c9;margin:16px 0 0;max-width:46ch}
+  .cta__card{border:1px solid rgba(46,194,126,.34);border-radius:20px;padding:26px;background:rgba(9,20,15,.6)}
+  .cta__card .num{font-family:var(--serif);font-size:clamp(24px,3.4vw,32px);letter-spacing:.01em;margin:6px 0 4px}
+  .cta__card small{color:var(--steel2);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+  .cta__card .btn{width:100%;margin-top:18px}
+
+  /* ---------- footer ---------- */
+  .ftr{padding:44px 0 40px;background:#07080a;border-top:1px solid var(--line)}
+  .ftr__in{display:grid;gap:24px}
+  @media(min-width:800px){.ftr__in{grid-template-columns:1.2fr .8fr .8fr;gap:40px}}
+  .ftr h5{margin:0 0 10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--steel3)}
+  .ftr a{display:inline-flex;align-items:center;min-height:44px;color:#b6c0c8;text-decoration:none;font-size:14px}
+  .ftr a:hover{color:var(--paper)}
+  .ftr nav{display:flex;flex-direction:column}
+  .ftr__note{color:var(--steel3);font-size:12px;line-height:1.6;margin:0}
+
+  /* ---------- floating wa + badge + cookie ---------- */
+  .wa-fab{position:fixed;right:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;
+    display:grid;place-items:center;background:linear-gradient(135deg,#2ec27e,#1a9a5f);color:#fff;
+    box-shadow:0 14px 30px -10px rgba(46,194,126,.8);text-decoration:none;transition:transform .2s}
+  .wa-fab:hover{transform:scale(1.05)}
+  .wa-fab svg{width:26px;height:26px}
+  .wa-fab:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(46,194,126,.45);
+    animation:ping 2.8s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.9);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+  .badge{position:fixed;left:14px;bottom:14px;z-index:44;display:inline-flex;align-items:center;
+    font-weight:600;font-size:10.9px;letter-spacing:.04em;color:#eef2f5;background:rgba(8,9,11,.88);
+    border:1px solid rgba(201,210,218,.18);padding:9px 14px;border-radius:999px;pointer-events:none;
+    backdrop-filter:blur(6px)}
+  .cookie{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:flex;flex-wrap:wrap;
+    align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+    background:rgba(12,15,19,.96);backdrop-filter:blur(12px);box-shadow:0 20px 50px -30px #000}
+  .cookie p{margin:0;flex:1 1 220px;font-size:13px;color:#b6c0c8}
+  .cookie a{color:var(--laser);text-decoration:underline;display:inline-flex;align-items:center;min-height:44px}
+  .cookie button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(201,210,218,.24);
+    background:#eef2f5;color:#0a0d10;font-weight:600;font-size:13.5px;cursor:pointer}
+  body.cookie-done .cookie{display:none}
+  @media(min-width:760px){.cookie{left:auto;right:20px;bottom:86px;max-width:420px}.badge{left:18px;bottom:18px}}
+
+  /* ---------- chat widget ---------- */
+  .chat{position:fixed;right:16px;bottom:84px;z-index:75;width:min(340px,calc(100vw - 32px));
+    border:1px solid var(--line);border-radius:18px;background:rgba(11,14,18,.98);backdrop-filter:blur(14px);
+    box-shadow:0 30px 70px -40px #000;overflow:hidden;display:none}
+  .chat.is-open{display:block}
+  .chat__hd{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--line)}
+  .chat__hd b{font-size:13.5px}
+  .chat__hd span{font-size:11px;color:var(--steel3);display:block}
+  .chat__hd i{width:9px;height:9px;border-radius:50%;background:#2ec27e;box-shadow:0 0 0 3px rgba(46,194,126,.18)}
+  .chat__hd button{margin-left:auto;background:none;border:0;color:var(--steel2);font-size:20px;cursor:pointer;line-height:1}
+  .chat__body{padding:14px;max-height:300px;overflow:auto;display:grid;gap:10px}
+  .msg{font-size:13.5px;line-height:1.5;padding:10px 12px;border-radius:12px;max-width:92%}
+  .msg--bot{background:rgba(255,255,255,.06);color:#dbe3e9}
+  .msg--me{background:rgba(46,194,126,.16);color:#dff7ea;justify-self:end}
+  .chat__qs{display:grid;gap:8px;padding:0 14px 14px}
+  .chat__qs button{text-align:left;min-height:40px;padding:8px 12px;border-radius:10px;cursor:pointer;
+    border:1px solid rgba(201,210,218,.2);background:rgba(255,255,255,.03);color:#cfd8df;font-size:13px;font-family:inherit}
+  .chat__qs button:hover{border-color:rgba(111,211,255,.5);color:#fff}
+  .chat__fa{display:flex;gap:8px;padding:0 14px 14px}
+  .chat__fa a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;
+    background:linear-gradient(135deg,#2ec27e,#1a9a5f);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1!important;transform:none!important;transition:none!important}
+    .laser,.strip__row,.wa-fab:after,.scroll-hint i{animation:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hdr" id="hdr">
+  <a class="brand" href="#top" aria-label="Vetter & Freitas Metalúrgica — início">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l8 18 8-18"/><path d="M9 12h6"/></svg>
+    </span>
+    <span><b>VETTER &amp; FREITAS</b><span>Metalúrgica · Blumenau/SC</span></span>
+  </a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#servicos">Serviços</a>
+    <a href="#projetos">Padrões</a>
+    <a href="#processo">Como funciona</a>
+    <a href="#sobre">A metalúrgica</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="hdr__cta" href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento%20de%20corte%20a%20laser%20em%20inox." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.6-1.3-.5-1.9.1-.5.6-1.2 1-1.4.2-.1.5-.1.7 0 .2 0 .3.1.5.4l.7 1.5c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5 0l.7-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .1 0 .5-.1.9Z"/></svg>
+    Orçamento
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero__panel" aria-hidden="true"></div>
+  <div class="hero__plate" aria-hidden="true">
+    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="cuts" width="120" height="104" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+          <rect x="14" y="16" width="52" height="14" rx="7" fill="none" stroke="#8fa2b1" stroke-width="1.1" opacity=".5"/>
+          <rect x="14" y="44" width="76" height="14" rx="7" fill="none" stroke="#8fa2b1" stroke-width="1.1" opacity=".32"/>
+          <circle cx="98" cy="70" r="9" fill="none" stroke="#8fa2b1" stroke-width="1.1" opacity=".4"/>
+          <rect x="14" y="76" width="34" height="14" rx="7" fill="none" stroke="#8fa2b1" stroke-width="1.1" opacity=".22"/>
+        </pattern>
+        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+          <stop offset=".62" stop-color="#fff" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="m"><rect width="1200" height="900" fill="url(#fade)"/></mask>
+      </defs>
+      <rect width="1200" height="900" fill="url(#cuts)"/>
+    </svg>
+  </div>
+  <div class="laser" aria-hidden="true"></div>
+  <div class="laser laser--2" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner">
+    <p class="eyebrow rv">Blumenau · Itoupava · atende todo o Brasil</p>
+    <h1 class="rv">Inox cortado<br><em>no laser</em>, feito<br>sob medida.</h1>
+    <p class="hero__sub rv">Corte a laser em inox 304 de até 3&nbsp;mm, grelhas personalizadas com a logo da sua empresa ou do seu time e projetos desenhados do zero. Orçamento direto no WhatsApp, sem intermediário.</p>
+    <div class="hero__row rv">
+      <a class="btn btn--wa" href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20corte%20a%20laser%20em%20inox." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.6-1.3-.5-1.9.1-.5.6-1.2 1-1.4.2-.1.5-.1.7 0 .2 0 .3.1.5.4l.7 1.5c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5 0l.7-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .1 0 .5-.1.9Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn--ghost" href="#servicos">Ver o que fazemos</a>
+    </div>
+    <div class="hero__meta rv">
+      <div><b>INOX 304</b>aço inoxidável</div>
+      <div><b>até 3 mm</b>espessura de corte</div>
+      <div><b>Brasil</b>envio para todo o país</div>
+      <div><b>(47) 99155-2525</b>orçamento no WhatsApp</div>
+    </div>
+    <div class="scroll-hint rv" aria-hidden="true"><i></i>role para ver</div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <div class="strip__row">
+    <span>Corte a laser <b>inox 304</b></span><span>Grelhas com a <b>sua logo</b></span><span>Projetos <b>sob medida</b></span><span>Acabamento <b>escovado</b></span><span>Envio <b>para todo o Brasil</b></span><span>Orçamento no <b>WhatsApp</b></span>
+    <span>Corte a laser <b>inox 304</b></span><span>Grelhas com a <b>sua logo</b></span><span>Projetos <b>sob medida</b></span><span>Acabamento <b>escovado</b></span><span>Envio <b>para todo o Brasil</b></span><span>Orçamento no <b>WhatsApp</b></span>
+  </div>
+</div>
+
+<section class="sec" id="servicos">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="eyebrow">O que a metalúrgica faz</p>
+      <h2>Quatro coisas, feitas <em>direito</em>.</h2>
+      <p class="lead">Serviço enxuto e direto: você manda a ideia ou o desenho, a gente corta, dobra e entrega pronto para instalar.</p>
+    </div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2-6 3 12 2-6h7"/></svg></div>
+        <h3>Corte a laser</h3>
+        <p>Inox 304 em chapas de até 3&nbsp;mm, com desenho vetorial preciso — inclusive detalhes finos e letras.</p>
+      </article>
+      <article class="card rv">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <h3>Grelhas personalizadas</h3>
+        <p>Grelha com a logo da empresa, do time ou um desenho seu: churrasqueira, fachada, portão, ventilação.</p>
+      </article>
+      <article class="card rv">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l3 6 6 .9-4.5 4.3 1.1 6L12 17.6 6.4 20.2l1.1-6L3 9.9 9 9z"/></svg></div>
+        <h3>Projeto sob medida</h3>
+        <p>Não tem o desenho pronto? A gente desenvolve o arquivo com você até ficar do jeito que precisa.</p>
+      </article>
+      <article class="card rv">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16"/><path d="M6 19V9l6-4 6 4v10"/><path d="M10 19v-5h4v5"/></svg></div>
+        <h3>Acabamento e dobra</h3>
+        <p>Peça sai pronta para instalar: borda tratada, dobra no ângulo certo e acabamento escovado ou polido.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projetos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="eyebrow">Padrões de corte</p>
+      <h2>O desenho é o <em>limite</em>.</h2>
+      <p class="lead">Exemplos de padrão que saem da mesa de corte — do geométrico ao desenho orgânico. O seu entra no lugar.</p>
+    </div>
+    <div class="gal">
+      <figure class="tile rv" aria-label="Padrão geométrico">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 30h80M10 50h80M10 70h80M30 10v80M50 10v80M70 10v80"/></svg>
+        <figcaption>Grade</figcaption>
+      </figure>
+      <figure class="tile rv" aria-label="Padrão hexagonal">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 14l13 8v16l-13 8-13-8V22zM62 14l13 8v16l-13 8-13-8V22zM44 54l13 8v16l-13 8-13-8V62zM81 54l13 8v16l-13 8-13-8V62zM25 54l13 8v16l-13 8-13-8V62z"/></svg>
+        <figcaption>Colmeia</figcaption>
+      </figure>
+      <figure class="tile rv" aria-label="Padrão de folhas">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M50 88V22"/><path d="M50 40c-14 0-22-8-22-18 12 0 22 6 22 18zM50 40c14 0 22-8 22-18-12 0-22 6-22 18zM50 62c-12 0-20-7-20-16 11 0 20 5 20 16zM50 62c12 0 20-7 20-16-11 0-20 5-20 16z"/></svg>
+        <figcaption>Orgânico</figcaption>
+      </figure>
+      <figure class="tile rv" aria-label="Padrão de ondas">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 30c10-10 20-10 30 0s20 10 30 0 20-10 28 0M6 50c10-10 20-10 30 0s20 10 30 0 20-10 28 0M6 70c10-10 20-10 30 0s20 10 30 0 20-10 28 0"/></svg>
+        <figcaption>Ondas</figcaption>
+      </figure>
+      <figure class="tile rv" aria-label="Monograma">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="50" cy="50" r="34"/><path d="M34 66V34l16 22 16-22v32"/></svg>
+        <figcaption>Monograma</figcaption>
+      </figure>
+      <figure class="tile rv" aria-label="Padrão de ripas">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14v72M32 14v72M44 14v72M56 14v72M68 14v72M80 14v72"/></svg>
+        <figcaption>Ripado</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="processo" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec__head rv">
+      <p class="eyebrow">Como funciona</p>
+      <h2>Do WhatsApp à peça <em>pronta</em>.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><b>01</b><h4>Você manda a ideia</h4><p>Foto, rabisco, PDF ou só a medida. Se tiver o arquivo vetorial, melhor ainda.</p></div>
+      <div class="step rv"><b>02</b><h4>Orçamento na hora</h4><p>Voltamos com preço, prazo e o que precisa ajustar no desenho — tudo pelo WhatsApp.</p></div>
+      <div class="step rv"><b>03</b><h4>Corte e acabamento</h4><p>Aprovado, entra na mesa: corte a laser, dobra e acabamento conforme combinado.</p></div>
+      <div class="step rv"><b>04</b><h4>Envio</h4><p>Embalado para não riscar e enviado para todo o Brasil, ou retirada em Blumenau.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sobre" style="padding-top:0">
+  <div class="wrap about">
+    <div class="rv">
+      <p class="eyebrow">A metalúrgica</p>
+      <h2 style="font-family:var(--serif);font-weight:800;font-size:clamp(28px,4.6vw,50px);line-height:1.02;letter-spacing:-.02em;margin:12px 0 0">Nova empresa,<br>serviço de <em style="font-style:normal;color:var(--laser)">quem corta</em>.</h2>
+      <p class="lead" style="margin-top:18px">A Vetter &amp; Freitas é de Blumenau, Santa Catarina, e nasceu em 2026 já focada em inox e corte a laser. Sem departamento entre você e a máquina: quem responde no WhatsApp é quem acompanha a peça.</p>
+      <ul class="about__list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Inox 304, chapa de até 3&nbsp;mm</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Desenho próprio ou arquivo do cliente</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Atendimento por WhatsApp e direct</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Envio para todo o Brasil</span></li>
+      </ul>
+    </div>
+    <div class="about__box rv">
+      <p class="eyebrow" style="color:var(--steel2)">Contato direto</p>
+      <p style="font-family:var(--serif);font-size:26px;margin:10px 0 4px;letter-spacing:.01em">(47) 99155-2525</p>
+      <p style="margin:0;color:#a9b4bd;font-size:14px">WhatsApp · orçamento sem compromisso</p>
+      <a class="btn btn--wa" style="margin-top:18px;width:100%" href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <p style="margin:14px 0 0;font-size:12.5px;color:var(--steel3)">Blumenau · Santa Catarina · atende todo o Brasil</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap cta__in">
+    <div class="rv">
+      <p class="eyebrow">Orçamento</p>
+      <h2>Manda o desenho.<br>A gente corta.</h2>
+      <p>Quanto mais detalhe você mandar — medida, espessura, se é inox 304, onde vai instalar — mais rápido sai o preço.</p>
+    </div>
+    <div class="cta__card rv">
+      <small>WhatsApp direto</small>
+      <p class="num">(47) 99155-2525</p>
+      <small>Segunda a sábado · resposta pelo próprio WhatsApp</small>
+      <a class="btn btn--wa" href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20corte%20a%20laser%20em%20inox." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.6-1.3-.5-1.9.1-.5.6-1.2 1-1.4.2-.1.5-.1.7 0 .2 0 .3.1.5.4l.7 1.5c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5 0l.7-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .1 0 .5-.1.9Z"/></svg>
+        Pedir orçamento agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div>
+      <a class="brand" href="#top" style="pointer-events:none">
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l8 18 8-18"/><path d="M9 12h6"/></svg></span>
+        <span><b>VETTER &amp; FREITAS</b><span>Metalúrgica · Blumenau/SC</span></span>
+      </a>
+      <p class="ftr__note" style="margin-top:14px">Corte a laser em inox 304, grelhas personalizadas e projetos sob medida.<br>Blumenau · Santa Catarina · envia para todo o Brasil.</p>
+    </div>
+    <div>
+      <h5>Navegar</h5>
+      <nav aria-label="Rodapé">
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Padrões de corte</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+    <div>
+      <h5>Contato</h5>
+      <nav aria-label="Contato">
+        <a href="https://wa.me/5547991552525" target="_blank" rel="noopener">WhatsApp (47) 99155-2525</a>
+        <a href="#" data-privacy>Política de privacidade</a>
+      </nav>
+      <p class="ftr__note" style="margin-top:10px">Segunda a sábado</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.6-1.3-.5-1.9.1-.5.6-1.2 1-1.4.2-.1.5-.1.7 0 .2 0 .3.1.5.4l.7 1.5c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5 0l.7-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .1 0 .5-.1.9Z"/></svg>
+</a>
+<button class="wa-fab" id="chatOpen" style="right:82px;background:linear-gradient(135deg,#2a3742,#151c23);border:1px solid rgba(111,211,255,.4);box-shadow:0 14px 30px -14px #000" aria-label="Abrir atendimento automático">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>
+</button>
+
+<div class="chat" id="chat" role="dialog" aria-label="Atendimento">
+  <div class="chat__hd"><i></i><div><b>Atendimento Vetter &amp; Freitas</b><span>respostas rápidas · depois segue no WhatsApp</span></div><button id="chatClose" aria-label="Fechar">×</button></div>
+  <div class="chat__body" id="chatBody">
+    <div class="msg msg--bot">Oi! Aqui é o atendimento automático. Escolhe uma pergunta que eu já respondo — se precisar de preço, o WhatsApp é o caminho.</div>
+  </div>
+  <div class="chat__qs" id="chatQs">
+    <button data-q="O que vocês cortam?">O que vocês cortam?</button>
+    <button data-q="Qual o prazo?">Qual o prazo?</button>
+    <button data-q="Enviem para fora de SC?">Enviem para fora de SC?</button>
+    <button data-q="Que arquivo preciso mandar?">Que arquivo preciso mandar?</button>
+  </div>
+  <div class="chat__fa"><a href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Continuar no WhatsApp</a></div>
+</div>
+
+<div class="badge" role="note">Concept Preview — Designed by Wellyson</div>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Aviso de cookies">
+  <p>Esta página de demonstração não usa rastreamento. <a href="#" data-privacy>Política de privacidade</a></p>
+  <button id="cookieOk">Entendi</button>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* header stuck */
+  var hdr = document.getElementById('hdr');
+  var onScroll = function(){ hdr.classList.toggle('is-stuck', window.scrollY > 24); };
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* reveal */
+  var els = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'-6% 0px -8% 0px', threshold:0.01});
+    els.forEach(function(e, i){ e.style.transitionDelay = (Math.min(i,6)*40)+'ms'; io.observe(e); });
+  }
+
+  /* cookie */
+  var ck = document.getElementById('cookie');
+  try { if (localStorage.getItem('vf-cookie') === '1') document.body.classList.add('cookie-done'); } catch(e){}
+  document.getElementById('cookieOk').addEventListener('click', function(){
+    document.body.classList.add('cookie-done');
+    try { localStorage.setItem('vf-cookie','1'); } catch(e){}
+  });
+
+  /* privacy modal (simple, no external deps) */
+  var A = {
+    'O que vocês cortam?': 'Corte a laser em inox 304 de até 3 mm: grelhas, chapas com desenho, letras, painéis, peças para churrasqueira e fachada. Também fazemos dobra e acabamento.',
+    'Qual o prazo?': 'Depende do desenho e do volume. Peça simples costuma sair em poucos dias úteis; projeto grande a gente combina o prazo no orçamento, por escrito.',
+    'Enviem para fora de SC?': 'Sim. A peça é embalada para não riscar e enviada para todo o Brasil. Também dá para retirar em Blumenau.',
+    'Que arquivo preciso mandar?': 'O ideal é vetor (PDF, SVG, DXF ou CDR). Se só tiver foto ou rabisco com as medidas, a gente monta o desenho junto — só avisa no WhatsApp.'
+  };
+  var chat = document.getElementById('chat'), body = document.getElementById('chatBody');
+  document.getElementById('chatOpen').addEventListener('click', function(){ chat.classList.toggle('is-open'); });
+  document.getElementById('chatClose').addEventListener('click', function(){ chat.classList.remove('is-open'); });
+  document.getElementById('chatQs').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-q]'); if(!b) return;
+    var q = b.getAttribute('data-q');
+    var me = document.createElement('div'); me.className='msg msg--me'; me.textContent=q; body.appendChild(me);
+    var bot = document.createElement('div'); bot.className='msg msg--bot'; bot.textContent = A[q] || 'Me chama no WhatsApp que eu respondo direto.';
+    body.appendChild(bot); body.scrollTop = body.scrollHeight;
+  });
+
+  /* privacy: reuse the cookie text in an alert-free inline panel */
+  document.querySelectorAll('[data-privacy]').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      alert('Política de privacidade\n\nEsta é uma página de demonstração criada por Wellyson Seixas. Ela não coleta dados, não usa cookies de rastreamento e não envia informações para nenhum servidor. Os únicos links externos levam ao WhatsApp da própria empresa.');
+    });
+  });
+
+  /* light anti-copy: keep images/svg from being dragged out */
+  document.addEventListener('contextmenu', function(e){
+    if (e.target.closest('svg, img, .tile')) e.preventDefault();
+  });
+  document.addEventListener('dragstart', function(e){
+    if (e.target.closest('svg, img')) e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>
