@@ -9,41 +9,51 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d11'/%3E%3Cpath d='M7 8l9 17 9-17' fill='none' stroke='%236fd3ff' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M12 16h8' stroke='%236fd3ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter+Tight:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0a0c0e; --ink2:#0f1216; --panel:#141a20;
     --steel:#c9d2da; --steel2:#8d99a4; --steel3:#5d6771;
     --paper:#f2f5f7; --line:rgba(201,210,218,.14);
     --laser:#ff7a1a; --spark:#ff8a3d;
-    --serif:'Archivo',system-ui,sans-serif;
-    --sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+    --display:'Archivo',system-ui,sans-serif;
+    --text:'Inter Tight',system-ui,-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --serif:var(--display);
+    --sans:var(--text);
     --pad:clamp(18px,5vw,64px);
     --maxw:1220px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);
+  body{margin:0;color:var(--paper);font-family:var(--text);
+    background:radial-gradient(130% 90% at 50% -12%,#151b21 0%,#0b0e11 46%,#090b0d 100%) fixed,#090b0d;
     font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.055;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
   img,svg{max-width:100%}
+  button,input,select,textarea{font-family:inherit}
   a{color:inherit}
   ::selection{background:var(--laser);color:#04121a}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
-  .eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--laser);font-weight:600}
+  .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--laser);font-weight:500}
 
   /* ---------- header ---------- */
   .hdr{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;
     gap:16px;padding:14px var(--pad);background:rgba(8,9,11,.72);backdrop-filter:blur(14px);
     border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
   .hdr.is-stuck{border-color:var(--line);background:rgba(8,9,11,.92)}
-  .brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:var(--serif);
-    font-weight:800;letter-spacing:.04em;font-size:15px;line-height:1}
-  .brand b{display:block}
-  .brand span{display:block;font-family:var(--sans);font-weight:500;font-size:9px;letter-spacing:.24em;
-    text-transform:uppercase;color:var(--steel2);margin-top:4px;white-space:nowrap}
-  .brand__mark{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(255,122,26,.5);border-radius:9px;
-    display:grid;place-items:center;background:linear-gradient(150deg,rgba(255,122,26,.18),rgba(255,122,26,0))}
-  .brand__mark svg{width:18px;height:18px}
+  .brand{display:flex;align-items:center;gap:11px;min-height:44px;min-width:0;text-decoration:none;
+    font-family:var(--display);font-weight:800;letter-spacing:.045em;font-size:15px;line-height:1}
+  .brand__txt{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .brand b{display:block;font-size:15px;line-height:1.16;letter-spacing:.045em;white-space:nowrap}
+  .brand .brand__sub{display:block;font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.17em;
+    text-transform:uppercase;color:var(--steel2);margin-top:5px;white-space:nowrap}
+  .brand__mark{width:34px;height:34px;flex:0 0 34px;border:1px solid rgba(255,122,26,.55);border-radius:9px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:linear-gradient(150deg,rgba(255,122,26,.22),rgba(255,122,26,.03));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+  .brand__mark svg{width:16px;height:16px;display:block;flex:0 0 16px;color:var(--laser)}
   .nav{display:none;gap:26px;font-size:13.5px;color:var(--steel2)}
   .nav a{text-decoration:none;transition:color .2s}
   .nav a:hover{color:var(--paper)}
@@ -52,17 +62,29 @@
     box-shadow:0 10px 26px -14px rgba(255,106,24,.9)}
   .hdr__cta svg{width:16px;height:16px}
   @media(min-width:860px){.nav{display:flex}}
-  @media(max-width:520px){.brand span{font-size:8px;letter-spacing:.16em}.brand b{font-size:14px}}
+  @media(max-width:520px){.brand .brand__sub{font-size:7.8px;letter-spacing:.13em}.brand b{font-size:13.5px;letter-spacing:.02em}
+    .brand{gap:9px}.brand__mark{width:32px;height:32px;flex:0 0 32px}}
 
   /* ---------- hero ---------- */
   .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;
     padding:120px 0 40px;isolation:isolate}
-  .hero__panel{position:absolute;inset:0;z-index:-2;background:
-    radial-gradient(140% 125% at 74% -6%,rgba(255,122,26,.20),rgba(255,122,26,.05) 55%,transparent 78%),
-    radial-gradient(90% 80% at 8% 96%,rgba(255,138,61,.14),transparent 60%),
-    linear-gradient(180deg,#0a0d11 0%,#0b1015 55%,#0a0c0e 100%)}
-  .hero__plate{position:absolute;inset:0;z-index:-1;opacity:.55;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,#000 18%,#000 46%,rgba(0,0,0,.45) 74%,transparent 100%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35) 0%,#000 18%,#000 46%,rgba(0,0,0,.45) 74%,transparent 100%)}
-  .hero__plate svg{width:100%;height:100%;display:block}
+  .hero__panel{position:absolute;inset:0;z-index:-3;overflow:hidden;background:
+    radial-gradient(120% 90% at 78% -10%,rgba(255,122,26,.16),transparent 62%),
+    radial-gradient(70% 60% at 6% 104%,rgba(255,138,61,.10),transparent 66%),
+    linear-gradient(180deg,#0b0f13 0%,#0a0d10 58%,#090b0d 100%)}
+  .hero__panel:after{content:"";position:absolute;inset:-25%;pointer-events:none;
+    background:radial-gradient(34% 30% at 70% 24%,rgba(255,122,26,.30),transparent 68%);
+    filter:blur(46px);animation:vfBreathe 14s ease-in-out infinite}
+  @keyframes vfBreathe{0%,100%{transform:scale(1) translateY(0);opacity:.7}50%{transform:scale(1.14) translateY(-2%);opacity:1}}
+  .hero__grid{position:absolute;inset:0;z-index:-2;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(199,208,214,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(199,208,214,.055) 1px,transparent 1px);
+    background-size:72px 72px,72px 72px;
+    -webkit-mask-image:radial-gradient(120% 88% at 64% 14%,#000 0%,rgba(0,0,0,.5) 48%,transparent 84%);
+    mask-image:radial-gradient(120% 88% at 64% 14%,#000 0%,rgba(0,0,0,.5) 48%,transparent 84%);
+    animation:vfGrid 34s linear infinite}
+  @keyframes vfGrid{to{background-position:72px 72px,72px 72px}}
   .laser{position:absolute;left:0;right:0;height:2px;z-index:-1;
     background:linear-gradient(90deg,transparent,rgba(255,122,26,.05) 12%,rgba(255,122,26,.95) 50%,rgba(255,122,26,.05) 88%,transparent);
     box-shadow:0 0 22px 3px rgba(255,122,26,.5);animation:scan 6.5s cubic-bezier(.55,0,.45,1) infinite}
@@ -236,8 +258,45 @@
     background:linear-gradient(135deg,#ff7a1a,#d2420a);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
 
   /* ---------- reveal ---------- */
-  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
   .rv.in{opacity:1;transform:none}
+  /* entrada de todo texto */
+  .mx{opacity:0;transform:translateY(26px);
+    transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1);
+    transition-delay:var(--mxd,0ms)}
+  .mx.in{opacity:1;transform:none}
+  /* hero entra depois da porta */
+  .hr{opacity:0;transform:translateY(38px);
+    transition:opacity .8s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+  .hr.in{opacity:1;transform:none}
+  .hero__inner .eyebrow{transition-delay:.06s}
+  .hero__inner h1{transition-delay:.16s}
+  .hero__inner .hero__sub{transition-delay:.30s}
+  .hero__inner .hero__row{transition-delay:.42s}
+  .hero__inner .hero__meta{transition-delay:.54s}
+  .hero__inner .scroll-hint{transition-delay:.66s}
+  /* barra de progresso */
+  .vfprog{position:fixed;left:0;top:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;
+    z-index:70;background:linear-gradient(90deg,#c23f08,#ff7a1a 60%,#ffb26b);pointer-events:none;
+    box-shadow:0 0 14px rgba(255,122,26,.6)}
+  /* brilho passando no botão */
+  .btn{position:relative;overflow:hidden}
+  .btn:after{content:"";position:absolute;top:-40%;left:-30%;width:36%;height:180%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.30),transparent);
+    transform:skewX(-18deg) translateX(-140%);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .btn:hover:after{transform:skewX(-18deg) translateX(420%)}
+  .btn:hover{transform:translateY(-2px)}
+  /* h1: brilho correndo no laranja */
+  .hero h1 em{background-size:220% 100%;animation:vfShine 7s linear infinite}
+  @keyframes vfShine{0%{background-position:0% 0}100%{background-position:220% 0}}
+  /* fotos: zoom no hover + leve respiro */
+  .tile{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s ease}
+  .tile:hover{transform:translateY(-4px)}
+  .tile img{transition:transform .8s cubic-bezier(.16,1,.3,1),filter .6s ease}
+  .tile:hover img{transform:scale(1.045)}
+  /* selo do rodapé pulsa de leve */
+  @keyframes vfPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,26,.28)}50%{box-shadow:0 0 0 7px rgba(255,122,26,0)}}
+  .badge{animation:vfPulse 4.5s ease-in-out infinite}
   @media(prefers-reduced-motion:reduce){
     .rv{opacity:1!important;transform:none!important;transition:none!important}
     .laser,.strip__row,.wa-fab:after,.scroll-hint i{animation:none!important}
@@ -246,13 +305,15 @@
 </style>
 </head>
 <body id="top">
+<div class="grain" aria-hidden="true"></div>
+<div class="vfprog" id="vfprog" aria-hidden="true"></div>
 
 <header class="hdr" id="hdr">
   <a class="brand" href="#top" aria-label="Vetter & Freitas Metalúrgica — início">
     <span class="brand__mark" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l8 18 8-18"/><path d="M9 12h6"/></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4.3L12 14.1 14.7 4H19l-5.2 16H10.2z"/></svg>
     </span>
-    <span><b>VETTER &amp; FREITAS</b><span>Metalúrgica · Blumenau/SC</span></span>
+    <span class="brand__txt"><b>VETTER &amp; FREITAS</b><span class="brand__sub">Metalúrgica · Blumenau/SC</span></span>
   </a>
   <nav class="nav" aria-label="Seções">
     <a href="#servicos">Serviços</a>
@@ -269,46 +330,28 @@
 
 <section class="hero">
   <div class="hero__panel" aria-hidden="true"></div>
-  <div class="hero__plate" aria-hidden="true">
-    <svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <pattern id="cuts" width="120" height="104" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-          <rect x="14" y="16" width="52" height="14" rx="7" fill="none" stroke="#a9b3ba" stroke-width="1.1" opacity=".5"/>
-          <rect x="14" y="44" width="76" height="14" rx="7" fill="none" stroke="#a9b3ba" stroke-width="1.1" opacity=".32"/>
-          <circle cx="98" cy="70" r="9" fill="none" stroke="#a9b3ba" stroke-width="1.1" opacity=".4"/>
-          <rect x="14" y="76" width="34" height="14" rx="7" fill="none" stroke="#a9b3ba" stroke-width="1.1" opacity=".22"/>
-        </pattern>
-        <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
-          <stop offset=".62" stop-color="#fff" stop-opacity=".35"/>
-          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="m"><rect width="1200" height="900" fill="url(#fade)"/></mask>
-      </defs>
-      <rect width="1200" height="900" fill="url(#cuts)"/>
-    </svg>
-  </div>
+  <div class="hero__grid" aria-hidden="true"></div>
   <div class="laser" aria-hidden="true"></div>
   <div class="laser laser--2" aria-hidden="true"></div>
 
   <div class="wrap hero__inner">
-    <p class="eyebrow rv">Blumenau · SC · atende todo o Brasil</p>
+    <p class="eyebrow hr">Blumenau · SC · atende todo o Brasil</p>
     <h1 class="rv">Inox cortado<br><em>no laser</em>, feito<br>sob medida.</h1>
-    <p class="hero__sub rv">Corte a laser em inox 304 de até 3&nbsp;mm, grelhas personalizadas com a logo da sua empresa ou do seu time e projetos desenhados do zero. Orçamento direto no WhatsApp, sem intermediário.</p>
-    <div class="hero__row rv">
+    <p class="hero__sub hr">Corte a laser em inox 304 de até 3&nbsp;mm, grelhas personalizadas com a logo da sua empresa ou do seu time e projetos desenhados do zero. Orçamento direto no WhatsApp, sem intermediário.</p>
+    <div class="hero__row hr">
       <a class="btn btn--wa" href="https://wa.me/5547991552525?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20corte%20a%20laser%20em%20inox." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1a11 11 0 0 1-5.6-4.9c-.4-.7-.6-1.3-.5-1.9.1-.5.6-1.2 1-1.4.2-.1.5-.1.7 0 .2 0 .3.1.5.4l.7 1.5c.1.2.1.4 0 .6l-.4.6c-.1.2-.2.3 0 .6.4.7 1.4 1.7 2.3 2.1.2.1.4.1.5 0l.7-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .1 0 .5-.1.9Z"/></svg>
         Falar no WhatsApp
       </a>
       <a class="btn btn--ghost" href="#servicos">Ver o que fazemos</a>
     </div>
-    <div class="hero__meta rv">
+    <div class="hero__meta hr">
       <div><b>INOX 304</b>aço inoxidável</div>
       <div><b>até 3 mm</b>espessura de corte</div>
       <div><b>Brasil</b>envio para todo o país</div>
       <div><b>(47) 99155-2525</b>orçamento no WhatsApp</div>
     </div>
-    <div class="scroll-hint rv" aria-hidden="true"><i></i>role para ver</div>
+    <div class="scroll-hint hr" aria-hidden="true"><i></i>role para ver</div>
   </div>
 </section>
 
@@ -391,47 +434,63 @@
   <div class="wrap">
     <div class="sec__head rv">
       <p class="eyebrow">Como funciona</p>
-      <h2>Do WhatsApp à peça <em>pronta</em>.</h2>
+      <h2>Do WhatsApp à peça <span style="white-space:nowrap"><em>pronta</em>.</span></h2>
     </div>
     <div class="vfs" id="vfs">
       <article class="vfs__item">
         <div class="vfs__card">
-          <span class="vfs__num" aria-hidden="true">01</span>
-          <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
-          <span class="vfs__tag">Passo 01</span>
-          <h3>Você manda a ideia</h3>
-          <p>Foto, rabisco, PDF ou só a medida. Se tiver o arquivo vetorial, melhor ainda: a gente já confere as espessuras e o encaixe antes de orçar.</p>
           <span class="vfs__bar" aria-hidden="true"></span>
+          <div class="vfs__top">
+            <span class="vfs__num" aria-hidden="true">01</span>
+            <span class="vfs__tag">Passo 01</span>
+          </div>
+          <div class="vfs__body">
+            <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 9h8"/><path d="M8 12.5h5"/></svg></span>
+            <h3>Você manda a ideia</h3>
+            <p>Foto, rabisco, PDF ou só a medida. Se tiver o arquivo vetorial, melhor ainda: a gente já confere as espessuras e o encaixe antes de orçar.</p>
+          </div>
         </div>
       </article>
       <article class="vfs__item">
         <div class="vfs__card">
-          <span class="vfs__num" aria-hidden="true">02</span>
-          <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6L12 21.2 2.8 12V3h9l8.8 9.6z"/><circle cx="7.4" cy="7.4" r="1.5"/></svg></span>
-          <span class="vfs__tag">Passo 02</span>
-          <h3>Orçamento na hora</h3>
-          <p>Voltamos com preço, prazo e o que precisa ajustar no desenho — tudo pelo WhatsApp, sem formulário e sem esperar retorno de terceiro.</p>
           <span class="vfs__bar" aria-hidden="true"></span>
+          <div class="vfs__top">
+            <span class="vfs__num" aria-hidden="true">02</span>
+            <span class="vfs__tag">Passo 02</span>
+          </div>
+          <div class="vfs__body">
+            <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 12.6L12 21.2 2.8 12V3h9l8.8 9.6z"/><circle cx="7.4" cy="7.4" r="1.5"/></svg></span>
+            <h3>Orçamento na hora</h3>
+            <p>Voltamos com preço, prazo e o que precisa ajustar no desenho — tudo pelo WhatsApp, sem formulário e sem esperar retorno de terceiro.</p>
+          </div>
         </div>
       </article>
       <article class="vfs__item">
         <div class="vfs__card">
-          <span class="vfs__num" aria-hidden="true">03</span>
-          <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M4 4h6v6"/><path d="M14 20h6v-6"/></svg></span>
-          <span class="vfs__tag">Passo 03</span>
-          <h3>Corte e acabamento</h3>
-          <p>Aprovado, entra na mesa: corte a laser, dobra e acabamento conforme combinado. A mesma pessoa que orçou acompanha a peça.</p>
           <span class="vfs__bar" aria-hidden="true"></span>
+          <div class="vfs__top">
+            <span class="vfs__num" aria-hidden="true">03</span>
+            <span class="vfs__tag">Passo 03</span>
+          </div>
+          <div class="vfs__body">
+            <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M4 4h6v6"/><path d="M14 20h6v-6"/></svg></span>
+            <h3>Corte e acabamento</h3>
+            <p>Aprovado, entra na mesa: corte a laser, dobra e acabamento conforme combinado. A mesma pessoa que orçou acompanha a peça.</p>
+          </div>
         </div>
       </article>
       <article class="vfs__item">
         <div class="vfs__card">
-          <span class="vfs__num" aria-hidden="true">04</span>
-          <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
-          <span class="vfs__tag">Passo 04</span>
-          <h3>Envio</h3>
-          <p>Embalado para não riscar e enviado para todo o Brasil, ou retirada em Blumenau — você escolhe na hora de fechar.</p>
           <span class="vfs__bar" aria-hidden="true"></span>
+          <div class="vfs__top">
+            <span class="vfs__num" aria-hidden="true">04</span>
+            <span class="vfs__tag">Passo 04</span>
+          </div>
+          <div class="vfs__body">
+            <span class="vfs__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span>
+            <h3>Envio</h3>
+            <p>Embalado para não riscar e enviado para todo o Brasil, ou retirada em Blumenau — você escolhe na hora de fechar.</p>
+          </div>
         </div>
       </article>
     </div>
@@ -517,8 +576,8 @@
   <div class="wrap ftr__in">
     <div>
       <a class="brand" href="#top" style="pointer-events:none">
-        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 3l8 18 8-18"/><path d="M9 12h6"/></svg></span>
-        <span><b>VETTER &amp; FREITAS</b><span>Metalúrgica · Blumenau/SC</span></span>
+        <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h4.3L12 14.1 14.7 4H19l-5.2 16H10.2z"/></svg></span>
+        <span class="brand__txt"><b>VETTER &amp; FREITAS</b><span class="brand__sub">Metalúrgica · Blumenau/SC</span></span>
       </a>
       <p class="ftr__note" style="margin-top:14px">Corte a laser em inox 304, grelhas personalizadas e projetos sob medida.<br>Blumenau · Santa Catarina · envia para todo o Brasil.</p>
     </div>
@@ -640,6 +699,8 @@
   .vf3d{position:absolute;z-index:1;pointer-events:none;
     right:2%;top:9%;width:42%;height:70%;perspective:1100px;display:none}
   @media(min-width:900px){.vf3d{display:block}}
+  @media(min-width:1100px){.vf3d{right:0;width:41%;top:11%;height:66%}
+    .hero h1{font-size:clamp(64px,7.1vw,98px)}}
   .vf3d__stage{position:absolute;inset:0;transform-style:preserve-3d;
     transform:rotateY(calc(var(--mx,0) * 12deg)) rotateX(calc(var(--my,0) * -10deg)) translateZ(0);
     transition:transform .18s ease-out}
@@ -1047,45 +1108,40 @@ html{--vfsp:0;--vel:0;--heroP:0;overflow-x:clip}body{overflow-x:clip}
   .strip__row span{color:#a9b3ba}
 
   /* ---------- cards empilhados (stack 21st.dev) ---------- */
-  .vfs{position:relative;margin-top:42px}
-  .vfs__item{position:sticky;top:88px;margin:0 0 22px;will-change:transform}
+  .vfs{position:relative;margin-top:44px}
+  .vfs__item{position:sticky;top:88px;margin:0 0 20px;will-change:transform}
   .vfs__item:last-child{margin-bottom:0}
-  .vfs__card{position:relative;overflow:hidden;border-radius:24px;
-    padding:clamp(24px,3.6vw,44px);min-height:clamp(320px,44vh,420px);
-    display:flex;flex-direction:column;justify-content:flex-end;gap:14px;
-    border:1px solid rgba(199,208,214,.16);transform-origin:50% 0%;
-    background:
-      radial-gradient(110% 90% at 88% 0%,rgba(255,106,24,.16),transparent 58%),
-      linear-gradient(160deg,#1a2026 0%,#0e1215 58%,#0a0c0e 100%);
-    box-shadow:0 -26px 60px -40px #000,inset 0 1px 0 rgba(255,255,255,.06)}
-  .vfs__item:nth-child(2) .vfs__card{background:
-      radial-gradient(110% 90% at 10% 4%,rgba(255,122,26,.15),transparent 58%),
-      linear-gradient(160deg,#1a2026 0%,#0e1215 58%,#0a0c0e 100%)}
-  .vfs__item:nth-child(3) .vfs__card{background:
-      radial-gradient(110% 90% at 88% 96%,rgba(255,106,24,.17),transparent 58%),
-      linear-gradient(160deg,#1a2026 0%,#0e1215 58%,#0a0c0e 100%)}
-  .vfs__item:nth-child(4) .vfs__card{background:
-      radial-gradient(110% 90% at 50% 0%,rgba(255,138,43,.19),transparent 62%),
-      linear-gradient(160deg,#1a2026 0%,#0e1215 58%,#0a0c0e 100%)}
-  .vfs__num{position:absolute;top:clamp(4px,1.6vw,12px);right:clamp(14px,3vw,34px);
-    font-family:var(--serif);font-weight:800;font-size:clamp(70px,15vw,140px);line-height:.78;
-    color:transparent;-webkit-text-stroke:1.6px rgba(255,122,26,.45);pointer-events:none;user-select:none}
-  .vfs__ico{position:absolute;top:clamp(18px,3vw,28px);left:clamp(20px,3.2vw,32px);
-    width:clamp(42px,5vw,52px);height:clamp(42px,5vw,52px);border-radius:14px;display:grid;place-items:center;
-    color:#ff9a4d;border:1px solid rgba(255,138,43,.34);
-    background:radial-gradient(circle at 50% 25%,rgba(255,106,24,.18),rgba(10,12,14,.6));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-  .vfs__ico svg{width:60%;height:60%}
-  .vfs__tag{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;
-    letter-spacing:.22em;text-transform:uppercase;color:#ffb26b}
-  .vfs__tag:before{content:"";width:26px;height:2px;border-radius:2px;
-    background:linear-gradient(90deg,var(--molten),transparent)}
-  .vfs__card h3{margin:0;font-family:var(--serif);font-weight:800;
-    font-size:clamp(23px,3.4vw,34px);line-height:1.04;letter-spacing:-.02em}
-  .vfs__card p{margin:0;color:#b9c3cb;font-size:clamp(14.5px,1.5vw,16.5px);max-width:48ch}
-  .vfs__bar{position:absolute;left:0;right:0;bottom:0;height:3px;
-    background:linear-gradient(90deg,var(--molten) 0%,rgba(255,138,43,.35) 45%,transparent 78%)}
-  @media(max-width:700px){.vfs__item{top:78px}}
+  .vfs__card{position:relative;overflow:hidden;border-radius:2px;
+    padding:clamp(20px,3.2vw,34px) clamp(20px,3.4vw,38px) clamp(24px,3.4vw,38px);
+    min-height:clamp(300px,40vh,372px);
+    display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,3vw,30px);
+    border:1px solid rgba(199,208,214,.13);border-top-color:rgba(199,208,214,.3);
+    background:#0d1114;transform-origin:50% 0%;
+    box-shadow:0 -20px 44px -40px #000,inset 0 1px 0 rgba(255,255,255,.045);
+    clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+  .vfs__top{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding-bottom:clamp(14px,2vw,20px);border-bottom:1px solid rgba(199,208,214,.1)}
+  .vfs__num{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;color:#ffb26b;
+    display:inline-flex;align-items:center;gap:9px;position:static}
+  .vfs__num:before{content:"";width:6px;height:6px;background:var(--laser);
+    box-shadow:0 0 0 3px rgba(255,122,26,.15)}
+  .vfs__tag{font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.24em;
+    text-transform:uppercase;color:#8d99a4;display:inline-flex;align-items:center;gap:8px}
+  .vfs__tag:before{content:"";width:18px;height:1px;background:rgba(199,208,214,.35)}
+  .vfs__body{display:flex;flex-direction:column;gap:0}
+  .vfs__ico{position:static;width:34px;height:34px;border-radius:2px;display:grid;place-items:center;
+    color:var(--laser);border:1px solid rgba(199,208,214,.18);background:rgba(255,255,255,.015);
+    box-shadow:none;margin:0 0 clamp(14px,2vw,20px)}
+  .vfs__ico svg{width:17px;height:17px}
+  .vfs__card h3{margin:0;font-family:var(--display);font-weight:800;
+    font-size:clamp(23px,3.4vw,36px);line-height:1.02;letter-spacing:-.02em;max-width:19ch}
+  .vfs__card p{margin:12px 0 0;color:#aeb8c0;font-size:clamp(14.5px,1.5vw,16.5px);
+    max-width:47ch;line-height:1.62}
+  .vfs__bar{position:absolute;left:0;top:0;bottom:0;width:2px;
+    background:linear-gradient(180deg,var(--laser) 0%,rgba(255,122,26,.12) 100%);
+    transform:scaleY(.35);transform-origin:top;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  .vfs__item.is-stuck .vfs__bar{transform:scaleY(1)}
+  @media(max-width:700px){.vfs__item{top:78px}.vfs__card{min-height:clamp(212px,27vh,286px)}}
 
   /* ---------- abertura: porta de ferreiro ---------- */
   .vfdoor{position:fixed;inset:0;z-index:4000;pointer-events:none;perspective:1500px;
@@ -1210,12 +1266,53 @@ html{--vfsp:0;--vel:0;--heroP:0;overflow-x:clip}body{overflow-x:clip}
         p=p<0?0:p>1?1:p;
         card.style.transform='scale('+(1-p*0.075).toFixed(4)+') translateY('+(-p*12).toFixed(1)+'px)';
         card.style.filter='brightness('+(1-p*0.34).toFixed(3)+')';
+        it.classList.toggle('is-stuck', p>0.03);
       }
     }
     function onScroll(){ if(!raf) raf=requestAnimationFrame(upd); }
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll);
     upd();
+  }
+
+  /* ---- motion: todo texto entra, hero entra depois da porta ---- */
+  var reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroEls = [].slice.call(document.querySelectorAll('.hr'));
+  if(reduceM || !('IntersectionObserver' in window)){
+    heroEls.forEach(function(e){e.classList.add('in');});
+    [].slice.call(document.querySelectorAll('.mx')).forEach(function(e){e.classList.add('in');});
+  } else {
+    var hasDoor = !!document.getElementById('vfdoor');
+    setTimeout(function(){ heroEls.forEach(function(e){e.classList.add('in');}); }, hasDoor?1020:120);
+
+    var sel = '.sec h2, .sec h3, .sec p, .sec li, .sec figcaption, .sec .eyebrow, .sec .btn, .sec .tile figcaption, .ftr p, .ftr a, .ftr span';
+    var list = [].slice.call(document.querySelectorAll(sel)).filter(function(e){
+      if(e.closest('.vfs__card') || e.closest('.hero__inner') || e.classList.contains('rv') || e.classList.contains('mx')) return false;
+      return true;
+    });
+    list.forEach(function(e){
+      var sibs = [].slice.call(e.parentNode.children);
+      var idx = sibs.indexOf(e);
+      e.classList.add('mx');
+      e.style.setProperty('--mxd', (Math.min(idx,5)*70)+'ms');
+    });
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io2.unobserve(en.target); } });
+    }, {rootMargin:'-4% 0px -6% 0px', threshold:0.01});
+    list.forEach(function(e){ io2.observe(e); });
+  }
+
+  /* ---- barra de progresso ---- */
+  var prog = document.getElementById('vfprog');
+  if(prog){
+    var pRaf=0;
+    function progUpd(){
+      pRaf=0;
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      prog.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0).toFixed(4)+')';
+    }
+    window.addEventListener('scroll',function(){ if(!pRaf) pRaf=requestAnimationFrame(progUpd); },{passive:true});
+    progUpd();
   }
 })();
 </script>
