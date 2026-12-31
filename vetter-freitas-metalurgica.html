@@ -424,6 +424,38 @@
     </div>
   </div>
 </section>
+  <div class="wrap about__more">
+    <p class="eyebrow">Como a peça sai daqui</p>
+    <h3 class="about__h3">Do primeiro rabisco ao pacote <em>fechado</em>.</h3>
+    <p class="lead">Sem intermediário e sem surpresa no meio do caminho: o mesmo WhatsApp que recebe o desenho acompanha a peça até o envio.</p>
+    <div class="cards about__cards">
+      <article class="card">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20L20 4"/><path d="M4 4h6v6"/><path d="M14 20h6v-6"/></svg></div>
+        <h4>Corte a laser</h4>
+        <p>Fibra em inox 304 de até 3&nbsp;mm. Contorno, furo e recorte no mesmo passe, com borda que já sai pronta para instalar ou receber acabamento.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M3 21h18"/></svg></div>
+        <h4>Dobra e acabamento</h4>
+        <p>Dobra no ângulo combinado, escovado ou polido. Sem rebarba e sem peça torta: o que você aprova no desenho é o que chega na sua mão.</p>
+      </article>
+      <article class="card">
+        <div class="card__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div>
+        <h4>Conferência e envio</h4>
+        <p>Cada peça é conferida contra o desenho antes de embalar. Embalagem reforçada para não riscar, envio para todo o Brasil ou retirada em Blumenau.</p>
+      </article>
+    </div>
+    <ul class="about__list about__chips">
+      <li><span>Grelhas com a sua logo</span></li>
+      <li><span>Churrasqueiras</span></li>
+      <li><span>Portões e fachadas</span></li>
+      <li><span>Ventilação e exaustão</span></li>
+      <li><span>Placas e letreiros</span></li>
+      <li><span>Suportes e fixações</span></li>
+      <li><span>Peças de reposição</span></li>
+      <li><span>Projetos desenhados do zero</span></li>
+    </ul>
+  </div>
 
 <section class="cta" id="contato">
   <div class="wrap cta__in">
@@ -885,6 +917,76 @@ html{--vfsp:0;--vel:0;--heroP:0;overflow-x:clip}body{overflow-x:clip}
   place();
   if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place);
   addEventListener('load',place);
+})();
+</script>
+
+<!-- vf-ring3d v7 + sobre expandido -->
+<style>
+  .about__more{margin-top:64px;max-width:1100px}
+  .about__h3{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 0}
+  .about__h3 em{font-style:normal;color:var(--laser)}
+  .about__cards{margin-top:26px}
+  .about__cards .card h4{margin:14px 0 8px}
+  .about__chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .about__chips li{display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;
+    border:1px solid rgba(160,190,210,.22);background:rgba(14,19,24,.7);font-size:13.5px;color:#c8d2da}
+  /* ---- anel 3D ---- */
+  .vf3d{perspective:900px}
+  .vf3d__stage:before{content:"";position:absolute;inset:-8%;pointer-events:none;
+    background:radial-gradient(circle at 50% 54%,rgba(46,224,122,.13),rgba(58,160,255,.07) 45%,transparent 66%)}
+  .vf3d__stage{position:absolute;inset:0;transform-style:preserve-3d;transform:none!important;transition:none!important}
+  .vf3d__ring{position:absolute;inset:0;transform-style:preserve-3d;
+    transform:rotateY(calc(var(--rot,0) * 1deg));will-change:transform}
+  .vf3d__card{position:absolute!important;left:50%!important;top:50%!important;margin:0!important;
+    width:var(--cw,150px)!important;height:calc(var(--cw,150px) * 1.3)!important;
+    transform:translate(-50%,-50%) rotateY(calc(var(--i,0) * 45deg)) translateZ(var(--R,210px))!important;
+    border-radius:12px;border:1px solid rgba(170,200,220,.22);
+    box-shadow:0 26px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.35)}
+  .vf3d__laser{position:absolute;left:50%;top:calc(50% + var(--cw,150px) * 0.74);width:min(84%,430px);height:30px;
+    transform:translateX(-50%) rotateX(74deg);border-radius:50%;pointer-events:none;
+    border:2px solid rgba(46,224,122,.55);
+    box-shadow:0 0 34px rgba(46,224,122,.5),inset 0 0 26px rgba(58,160,255,.3);
+    animation:vfPulse 3.4s ease-in-out infinite}
+  @keyframes vfPulse{0%,100%{opacity:.55;box-shadow:0 0 26px rgba(46,224,122,.4),inset 0 0 20px rgba(58,160,255,.22)}
+    50%{opacity:1;box-shadow:0 0 46px rgba(46,224,122,.75),inset 0 0 34px rgba(58,160,255,.4)}}
+  .vf3d{pointer-events:auto;touch-action:pan-y;cursor:grab}
+  .vf3d:active{cursor:grabbing}
+  @media(min-width:900px){.vf3d__card{--cw:186px;--R:252px}}
+  @media(max-width:899px){
+    .vf3d__card{--cw:96px;--R:118px}
+    .vf3d__laser{height:22px}
+    .about__more{margin-top:44px}
+  }
+  @media(prefers-reduced-motion:reduce){.vf3d__laser{animation:none}}
+</style>
+<script>
+(function(){
+  var stage=document.querySelector('.vf3d__stage'); if(!stage) return;
+  var srcs=['vf-1.jpg','vf-2.jpg','vf-3.jpg','vf-4.jpg','vf-5.jpg'], N=8;
+  stage.innerHTML='';
+  var ring=document.createElement('div'); ring.className='vf3d__ring'; stage.appendChild(ring);
+  for(var i=0;i<N;i++){
+    var f=document.createElement('figure'); f.className='vf3d__card'; f.style.setProperty('--i',i);
+    var im=document.createElement('img'); im.src=srcs[i%srcs.length]; im.alt=''; im.decoding='async';
+    f.appendChild(im); ring.appendChild(f);
+  }
+  var laser=document.createElement('div'); laser.className='vf3d__laser'; stage.appendChild(laser);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rot=-18, spin=0.16, drag=false, dragging=false, lx=0, ly=0;
+  function tick(){ if(!drag && !reduce) rot+=spin; ring.style.setProperty('--rot',rot.toFixed(2)); requestAnimationFrame(tick); }
+  if(reduce){ ring.style.setProperty('--rot','-18'); } else { tick(); }
+  stage.addEventListener('pointerdown',function(e){ drag=true; dragging=false; lx=e.clientX; ly=e.clientY;
+    if(stage.setPointerCapture) try{stage.setPointerCapture(e.pointerId);}catch(_){} });
+  stage.addEventListener('pointermove',function(e){
+    if(!drag) return;
+    var dx=e.clientX-lx, dy=e.clientY-ly;
+    if(!dragging && Math.abs(dx)>5 && Math.abs(dx)>Math.abs(dy)) dragging=true;
+    if(dragging){ rot+=dx*0.4; lx=e.clientX; ly=e.clientY; }
+  });
+  function end(){ drag=false; dragging=false; }
+  stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end); stage.addEventListener('pointerleave',end);
+  var py=scrollY;
+  addEventListener('scroll',function(){ var y=scrollY; rot+=(y-py)*0.22; py=y; },{passive:true});
 })();
 </script>
 </body>
