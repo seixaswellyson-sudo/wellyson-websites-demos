@@ -782,6 +782,13 @@ html{--vfsp:0;--vel:0;--heroP:0;overflow-x:clip}body{overflow-x:clip}
     html body .card.vf-scrub{transform:translate3d(0,calc((1 - var(--p,1))*40px),0) scale(calc(.95 + var(--p,1)*.05))}
     html body .tile--ph.vf-scrub{transform:translate3d(0,calc((1 - var(--p,1))*26px),0) scale(calc(.97 + var(--p,1)*.03))}
   }
+
+  /* --- mobile: o leque 3D entra no fluxo, acima da etiqueta (nunca cobre texto) --- */
+  @media(max-width:899px){
+    .hero__inner > .vf3d{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+      width:100%!important;height:136px!important;margin:0 0 42px!important;transform:none!important;display:block!important;perspective:700px;z-index:1}
+    .hero__inner > .vf3d .vf3d__stage{position:absolute;inset:0}
+  }
   /* hero 3D: deriva e inclina conforme a rolagem + inércia do dedo */
   html body .vf3d{transform:translate3d(0,calc(var(--heroP,0)*-46px),0)}
   html body .vf3d__stage{transform:rotateX(calc(var(--heroP,0)*7deg)) rotateY(calc(var(--mx,0)*12deg + var(--vel,0)*2.4deg)) rotateX(calc(var(--my,0)*-10deg))}
@@ -862,6 +869,21 @@ html{--vfsp:0;--vel:0;--heroP:0;overflow-x:clip}body{overflow-x:clip}
   addEventListener('scroll',kick,{passive:true});
   addEventListener('resize',kick);
   kick();
+})();
+</script>
+
+<script>
+(function(){
+  var mq=matchMedia('(max-width:899px)');
+  function place(){
+    var st=document.querySelector('.vf3d'), inner=document.querySelector('.hero__inner'), hero=document.querySelector('.hero');
+    if(!st||!inner||!hero) return;
+    if(mq.matches){ if(st.parentNode!==inner) inner.insertBefore(st, inner.firstChild); }
+    else { if(st.parentNode!==hero) hero.appendChild(st); }
+  }
+  place();
+  if(mq.addEventListener) mq.addEventListener('change',place); else if(mq.addListener) mq.addListener(place);
+  addEventListener('load',place);
 })();
 </script>
 </body>
